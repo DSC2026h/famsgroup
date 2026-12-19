@@ -1,0 +1,652 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | FAMS GROUP</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --navy: #071d35;
+  --gold: #c9a447;
+  --light: #f4f6f8;
+  --white: #ffffff;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+  color: #263442;
+  background: white;
+}
+
+header {
+  background: var(--navy);
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.site-logo {
+  width: 110px;
+  height: 55px;
+  object-fit: contain;
+  display: block;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  min-height: 390px;
+  background:
+    linear-gradient(rgba(3,18,35,.83), rgba(3,18,35,.83)),
+    url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 65px 8%;
+  color: white;
+}
+
+.hero-content {
+  max-width: 700px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 58px);
+  line-height: 1.2;
+  margin: 15px 0;
+}
+
+.hero p {
+  color: #e0e6ec;
+  font-size: 17px;
+}
+
+.section {
+  padding: 70px 7%;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.heading h2 {
+  color: var(--navy);
+  font-size: 32px;
+  margin: 10px 0;
+}
+
+.gold-line {
+  width: 55px;
+  height: 3px;
+  background: var(--gold);
+  margin: 15px auto;
+}
+
+.heading p {
+  color: #687581;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.4fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.contact-info {
+  background: var(--navy);
+  color: white;
+  padding: 35px;
+  border-radius: 5px;
+}
+
+.contact-info h2 {
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.contact-info > p {
+  color: #d5dce4;
+  margin-bottom: 25px;
+}
+
+.info-item {
+  padding: 17px 0;
+  border-bottom: 1px solid rgba(255,255,255,.16);
+}
+
+.info-item h3 {
+  color: var(--gold);
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.info-item p {
+  color: #e1e6eb;
+  font-size: 14px;
+}
+
+.contact-form {
+  padding: 35px;
+  background: var(--light);
+  border-radius: 5px;
+}
+
+.contact-form h2 {
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.contact-form > p {
+  color: #687581;
+  margin-bottom: 22px;
+}
+
+.form-group {
+  margin-bottom: 17px;
+}
+
+.form-group label {
+  display: block;
+  color: var(--navy);
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d5dce3;
+  background: white;
+  border-radius: 3px;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+}
+
+.form-group textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: 1px solid var(--gold);
+  border-color: var(--gold);
+}
+
+.btn {
+  display: inline-block;
+  width: 100%;
+  padding: 14px;
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.btn:hover {
+  background: #e0bd65;
+}
+
+.support {
+  background: var(--light);
+}
+
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+
+.support-card {
+  background: white;
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 5px 20px rgba(0,0,0,.08);
+  overflow: hidden;
+  border-radius: 5px;
+  text-align: left;
+  padding: 0;
+}
+
+.support-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+.support-card-content {
+  padding: 22px;
+}
+
+.support-card h3 {
+  color: var(--navy);
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+
+.support-card p {
+  color: #687581;
+  font-size: 14px;
+}
+
+.support-icon {
+  font-size: 32px;
+}
+
+.location {
+  text-align: center;
+}
+
+.location p {
+  max-width: 700px;
+  margin: auto;
+  color: #687581;
+}
+
+.cta {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 65px 7%;
+}
+
+.cta h2 {
+  color: var(--gold);
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.cta p {
+  max-width: 650px;
+  margin: 0 auto 20px;
+  color: #d5dce4;
+}
+
+footer {
+  background: #041426;
+  color: #d2d9e0;
+  padding: 30px 15px;
+  text-align: center;
+  font-size: 13px;
+}
+
+footer strong {
+  color: var(--gold);
+}
+
+@media(max-width: 800px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 650px) {
+  header {
+    justify-content: center;
+  }
+  .site-logo {
+    width: 90px;
+    height: 45px;
+  }
+  nav {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .hero {
+    min-height: 350px;
+  }
+
+  .section {
+    padding: 50px 6%;
+  }
+
+  .contact-form,
+  .contact-info {
+    padding: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="brand" aria-label="FAMS GROUP home">
+  <img src="assets/fams–logo.png"
+       alt="FAMS GROUP Logo"
+       class="site-logo">
+</a>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="mobility.html">Mobility</a>
+    <a href="logistics.html">Logistics</a>
+    <a href="properties.html">Properties</a>
+    <a href="projects.html">Projects</a>
+    <a href="tracking.html">Tracking</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">We Are Here To Help</div>
+    <h1>Let's Start a Conversation.</h1>
+    <p>
+      Whether you need a vehicle, delivery service, property
+      assistance or a business partnership, our team is ready
+      to hear from you.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="heading">
+    <div class="eyebrow">Get In Touch</div>
+    <h2>Contact FAMS GROUP</h2>
+    <div class="gold-line"></div>
+    <p>
+      Send us your enquiry and select the department that best
+      matches the service you need.
+    </p>
+  </div>
+
+  <div class="contact-layout">
+
+    <div class="contact-info">
+      <h2>Contact Information</h2>
+      <p>
+        Reach out to FAMS GROUP for service enquiries,
+        customer assistance and business opportunities.
+      </p>
+
+      <div class="info-item">
+        <h3>Head Office</h3>
+        <p>Ikotun, Lagos, Nigeria</p>
+      </div>
+
+      <div class="info-item">
+        <h3>Business Operations</h3>
+        <p>Currently serving customers across Lagos, Abuja, Edo State and Port Harcourt, Nigeria.</p>
+      </div>
+      
+<div class="info-item">
+  <h3>Call Our Office</h3>
+  <p>
+    <a href="tel:+2348132888576" style="color:white;text-decoration:none;">
+      +234 813 288 8576
+    </a>
+  </p>
+</div>
+
+<div class="info-item">
+  <h3>WhatsApp Support</h3>
+  <p>
+    <a href="https://wa.me/2348132888576"
+       target="_blank"
+       style="color:#c9a447;text-decoration:none;">
+      Chat with FAMS GROUP on WhatsApp
+    </a>
+  </p>
+</div>
+
+<div class="info-item">
+  <h3>Email Address</h3>
+  <p>
+    <a href="mailto:famsgroup1985@gmail.com"
+       style="color:white;text-decoration:none;">
+      famsgroup1985@gmail.com
+    </a>
+  </p>
+</div>
+
+      <div class="info-item">
+        <h3>Customer Support</h3>
+        <p>Mobility, Logistics, Properties and General Enquiries.</p>
+      </div>
+
+      <div class="info-item">
+        <h3>International Enquiries</h3>
+        <p>
+          We welcome enquiries from customers and business
+          partners worldwide.
+        </p>
+      </div>
+
+      <div class="info-item">
+        <h3>Website</h3>
+        <p>FAMS GROUP</p>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h2>Send Us a Message</h2>
+      <p>Complete the form below to tell us how we can assist you.</p>
+
+      <form id="contactForm">
+
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" required placeholder="Enter your email">
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone / WhatsApp Number</label>
+          <input type="tel" id="phone" required placeholder="Enter your phone number">
+        </div>
+
+<div class="form-group">
+  <label for="department">Select Department</label>
+  <select id="department" required>
+    <option value="">Choose a department</option>
+    <option>Car Hire & Mobility</option>
+    <option>Vehicle Sales (Cars, SUVs & Trucks)</option>
+    <option>Bikes Sales (Motorcycles & Electric Bikes)</option>
+    <option>Dispatch & Logistics</option>
+    <option>Real Estate & Properties</option>
+    <option>Interior Design & Home Furnishing</option>
+    <option>Payments & Bookings</option>
+    <option>Business Partnerships</option>
+    <option>General Customer Service</option>
+  </select>
+</div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" required placeholder="What is your enquiry about?">
+        </div>
+
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" required placeholder="Write your message here..."></textarea>
+        </div>
+
+        <button type="submit" class="btn">Submit Enquiry</button>
+
+      </form>
+
+      <p id="formMessage" style="margin-top:15px;"></p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section support">
+  <div class="heading">
+    <div class="eyebrow">Customer Assistance</div>
+    <h2>How Can We Help You?</h2>
+    <div class="gold-line"></div>
+    <p>
+      Our business divisions are structured to make it easier
+      to find the service and assistance you need.
+    </p>
+  </div>
+
+  
+<div class="support-grid">
+
+  <div class="support-card">
+    <img
+      src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=85"
+      alt="Mercedes-Benz luxury vehicle">
+    <div class="support-card-content">
+      <h3>Car Hire Support</h3>
+      <p>Mercedes-Benz vehicles, luxury SUVs, executive car rentals and booking assistance.</p>
+    </div>
+  </div>
+
+  <div class="support-card">
+    <img
+      src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=85"
+      alt="Motorcycle and delivery transportation">
+    <div class="support-card-content">
+      <h3>Logistics Support</h3>
+      <p>Dispatch motorcycles, delivery vans, parcel transportation and package delivery services.</p>
+    </div>
+  </div>
+
+  <div class="support-card">
+    <img
+      src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85"
+      alt="Modern residential property">
+    <div class="support-card-content">
+      <h3>Property Support</h3>
+      <p>Residential houses, apartments, commercial properties, land sales and property inspections.</p>
+    </div>
+  </div>
+
+  <div class="support-card">
+    <img
+      src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=85"
+      alt="Corporate warehouse and logistics operations">
+    <div class="support-card-content">
+      <h3>Business Support</h3>
+      <p>Corporate offices, warehouses, business documentation and partnership enquiries.</p>
+    </div>
+  </div>
+
+</div>
+
+
+  </div>
+</section>
+
+<section class="section location">
+  <div class="heading">
+    <div class="eyebrow">Our Location</div>
+    <h2>Based in Lagos, Nigeria</h2>
+    <div class="gold-line"></div>
+  </div>
+
+  <p>
+    FAMS GROUP is establishing its physical operations in Lagos,
+    Nigeria, with plans to expand its services into other states.
+    International customers are welcome to contact us for enquiries
+    and business discussions.
+  </p>
+</section>
+
+<section class="cta">
+  <h2>Let's Work Together</h2>
+  <p>
+    Your next journey, delivery, property opportunity or business
+    partnership could begin with a simple conversation.
+  </p>
+  <a href="index.html" style="display:inline-block;background:#c9a447;color:#071d35;padding:13px 28px;text-decoration:none;font-weight:bold;border-radius:3px;">
+    Explore Our Services
+  </a>
+</section>
+
+<footer>
+  <p><strong>FAMS GROUP</strong></p>
+  <p>
+  Email:
+  <a href="mailto:famsgroup1985@gmail.com" style="color:white;text-decoration:none;">
+    famsgroup1985@gmail.com
+  </a>
+</p>
+<p>
+  Phone / WhatsApp:
+  <a href="https://wa.me/2348132888576" style="color:white;text-decoration:none;">
+    +234 813 288 8576
+  </a>
+</p>
+  <p>Car Hire • Mobility • Logistics • Vehicles Sales • Bikes Sales • Interior Design • House & Office Decoration • Real Estate & Properties</p>
+  <p>Connecting People, Businesses and Opportunities Worldwide.</p>
+  <p>&copy; <span id="year"></span> FAMS GROUP. All Rights Reserved.</p>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  document.getElementById("formMessage").textContent =
+  "Your message has not been sent yet. Please contact FAMS GROUP directly by WhatsApp or email while our online enquiry system is being connected.";
+
+  document.getElementById("formMessage").style.color = "#856515";
+
+  this.reset();
+});
+</script>
+
+</body>
+</html>

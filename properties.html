@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAMS Properties | FAMS GROUP</title>
+<meta name="description" content="Explore residential, commercial and land property enquiries with FAMS Properties in Nigeria.">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#101d35;--gold:#c9a34a;--white:#fff;--light:#f5f6f8;--muted:#687386}
+body{font-family:Arial,sans-serif;color:var(--navy);line-height:1.7}
+a{text-decoration:none}
+.container{width:90%;max-width:1200px;margin:auto}
+.topbar{background:#091426;color:#d9dfeb;text-align:right;padding:9px 5%;font-size:12px}
+header{background:var(--navy);padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:20px;position:sticky;top:0;z-index:10}
+.logo{color:white;font-size:25px;font-weight:800;letter-spacing:2px}
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.site-logo {
+  width: 145px;
+  height: 55px;
+  object-fit: contain;
+  display: block;
+}
+
+.footer-site-logo {
+  width: 110px;
+  height: 45px;
+  object-fit: contain;
+  display: block;
+}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:19px;align-items:center;flex-wrap:wrap}
+nav a{color:white;font-size:13px}
+nav a:hover{color:var(--gold)}
+nav .nav-btn{background:var(--gold);color:var(--navy);padding:10px 15px}
+.hero{
+min-height:570px;display:flex;align-items:center;color:white;
+background:linear-gradient(90deg,rgba(5,15,31,.9),rgba(5,15,31,.2)),url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero-content{max-width:700px;padding:90px 0}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:clamp(42px,6vw,67px);line-height:1.12;margin:20px 0}
+.hero p{max-width:580px;color:#e1e6ee;font-size:17px;margin-bottom:25px}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);padding:14px 24px;font-weight:bold;font-size:13px;border-radius:3px}
+.btn-outline{display:inline-block;border:1px solid white;color:white;padding:13px 23px;margin-left:10px;font-size:13px}
+.section{padding:85px 0}
+.section-head{text-align:center;max-width:700px;margin:0 auto 45px}
+.section-head h2{font-size:35px;line-height:1.2;margin:12px 0}
+.section-head p{color:var(--muted)}
+.gold-text{color:#ae8732}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.intro img{height:390px;width:100%;object-fit:cover;border-radius:5px}
+.intro h2{font-size:36px;line-height:1.25;margin:13px 0}
+.intro p{color:var(--muted);margin:15px 0}
+.categories{background:var(--light)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.card{background:white;box-shadow:0 8px 30px #101d3510;overflow:hidden;border-radius:5px}
+.card img{height:225px;width:100%;object-fit:cover}
+.card-body{padding:24px}
+.card h3{font-size:20px;margin-bottom:9px}
+.card p{font-size:14px;color:var(--muted);margin-bottom:15px}
+.card a{color:#a17a27;font-size:13px;font-weight:bold}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.feature img{height:410px;width:100%;object-fit:cover;border-radius:5px}
+.feature h2{font-size:34px;line-height:1.3;margin:12px 0}
+.feature p{color:var(--muted);margin-bottom:20px}
+.land{background:var(--navy);color:white}
+.land-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.land img{height:380px;width:100%;object-fit:cover;border-radius:5px}
+.land p{color:#d3d9e4;margin:15px 0}
+.land h2{font-size:34px;line-height:1.3;margin:12px 0}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+.benefit{border-top:2px solid var(--gold);padding-top:20px}
+.benefit h3{font-size:18px;margin-bottom:8px}
+.benefit p{font-size:14px;color:var(--muted)}
+.enquiry-section{background:var(--light)}
+.enquiry{max-width:850px;margin:auto;background:white;padding:40px;border-radius:6px;box-shadow:0 10px 35px #101d3510}
+.enquiry h2{font-size:30px}
+.enquiry>p{color:var(--muted);margin-bottom:25px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:5px}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+input,textarea,select{width:100%;padding:14px;border:1px solid #d9dee7;border-radius:3px;font:inherit;background:white}
+textarea{min-height:100px;resize:vertical}
+button{width:100%;padding:16px;background:var(--gold);border:0;color:var(--navy);font-weight:bold;cursor:pointer}
+#formMessage{color:#287447;margin-top:15px}
+.cta{text-align:center;padding:65px 0}
+.cta h2{font-size:32px;margin-bottom:12px}
+.cta p{color:var(--muted);margin-bottom:20px}
+footer{background:#091426;color:#cbd2df;padding:55px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+footer h3{color:var(--gold);margin-bottom:15px}
+footer p,footer a{font-size:13px;color:#cbd2df}
+footer a{display:block;margin:8px 0}
+.copyright{border-top:1px solid #28344a;margin-top:35px;padding-top:18px;text-align:center;font-size:12px}
+@media(max-width:850px){
+header{flex-direction:column}
+nav{justify-content:center}
+.intro,.feature,.land-grid{grid-template-columns:1fr;gap:30px}
+.cards{grid-template-columns:repeat(2,1fr)}
+.benefits{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+.topbar{text-align:center}
+.hero{min-height:480px}
+.hero-content{padding:70px 0}
+.hero h1{font-size:42px}
+.btn-outline{margin:12px 0 0}
+.section{padding:60px 0}
+.cards{grid-template-columns:1fr}
+.benefits{grid-template-columns:1fr 1fr}
+.enquiry{padding:23px}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">Property Sales • Rentals • Real Estate Solutions</div>
+
+<header>
+<a href="index.html" class="brand" aria-label="FAMS GROUP home">
+  <img src="assets/fams–logo.png" alt="FAMS GROUP Logo" class="site-logo">
+</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="mobility.html">Mobility</a>
+<a href="logistics.html">Logistics</a>
+<a href="properties.html">Properties</a>
+<a href="projects.html">Projects</a>
+<a href="tracking.html">Tracking</a>
+<a href="contact.html">Contact</a>
+<a href="#enquiry" class="nav-btn">Find a Property</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="container">
+<div class="hero-content">
+<span class="eyebrow">FAMS PROPERTIES</span>
+<h1>Find Your Place.<br>Build Your Future.</h1>
+
+<p>
+  Discover comprehensive real estate and lifestyle solutions
+  with FAMS Properties, covering land sales, residential and
+  commercial properties, property rentals, interior design,
+  decoration and complete home furnishing.
+</p>
+
+<a href="#categories" class="btn">EXPLORE PROPERTIES</a>
+<a href="#enquiry" class="btn-outline">MAKE AN ENQUIRY</a>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container intro">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=85" alt="Contemporary luxury residential property">
+<div>
+<span class="eyebrow">REAL ESTATE SOLUTIONS</span>
+<h2>Property Opportunities. <span class="gold-text">Endless Possibilities.</span></h2>
+<p>FAMS Properties is the real estate division of FAMS GROUP, connecting customers with residential, commercial and land property opportunities.</p>
+<p>Whether you are looking to buy, rent, sell or enquire about a property, our team is available to assist you.</p>
+<a href="#enquiry" class="btn">SPEAK TO OUR TEAM</a>
+</div>
+</div>
+</section>
+
+<section class="section categories" id="categories">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">PROPERTY PORTFOLIO</span>
+<h2>Explore Our Property Categories</h2>
+<p>Discover the property options and real estate services you can enquire about through FAMS Properties.</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85" alt="Luxury residential house">
+<div class="card-body">
+<h3>Residential Properties</h3>
+<p>Explore residential houses and homes available for purchase or rental enquiries.</p>
+<a href="#enquiry">ENQUIRE ABOUT HOMES →</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85" alt="Modern luxury apartment">
+<div class="card-body">
+<h3>Apartments</h3>
+<p>Discover apartment opportunities for individuals, families and professionals.</p>
+<a href="#enquiry">EXPLORE APARTMENTS →</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85" alt="Modern commercial building">
+<div class="card-body">
+<h3>Commercial Properties</h3>
+<p>Enquire about office spaces, business premises and commercial property opportunities.</p>
+<a href="#enquiry">ENQUIRE ABOUT COMMERCIAL SPACE →</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85" alt="Land and development opportunity">
+<div class="card-body">
+<h3>Land Sales & Acquisition</h3>
+<p>Explore land purchase and acquisition opportunities for residential, commercial and investment purposes.</p>
+<a href="#enquiry">ENQUIRE ABOUT LAND →</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85" alt="Premium residential interior">
+<div class="card-body">
+<h3>Property Rentals</h3>
+<p>Enquire about residential and commercial properties available for rental.</p>
+<a href="#enquiry">ENQUIRE ABOUT RENTALS →</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=85" alt="Modern property architecture">
+<div class="card-body">
+<h3>Property Sales</h3>
+<p>Get assistance with residential and commercial property sales enquiries.</p>
+<a href="#enquiry">MAKE A SALES ENQUIRY →</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85" alt="Elegant interior design">
+<div class="card-body">
+<h3>Interior Design & Decoration</h3>
+<p>Professional interior design and decoration concepts for homes and business spaces.</p>
+<a href="#enquiry">REQUEST DESIGN SERVICES →</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Beautifully furnished modern home">
+<div class="card-body">
+<h3>Furniture Selection & Home Furnishing</h3>
+<p>Furniture selection, furnishing coordination and complete home furnishing solutions.</p>
+<a href="#enquiry">ENQUIRE ABOUT FURNISHING →</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85" alt="Complete modern home setup">
+<div class="card-body">
+<h3>Complete Home & Property Setup</h3>
+<p>Home setup services covering interior arrangements, decoration and furnishing coordination.</p>
+<a href="#enquiry">DISCUSS YOUR PROJECT →</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<div class="container feature">
+<img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1100&q=85" alt="Elegant modern residential home">
+<div>
+<span class="eyebrow">YOUR PROPERTY JOURNEY</span>
+<h2>Making Property Enquiries Easier.</h2>
+<p>Tell us what you are looking for, and our team can help direct your enquiry to the appropriate property representative.</p>
+<p>We can also help coordinate property viewing and inspection enquiries, subject to availability and confirmation.</p>
+<a href="#enquiry" class="btn">REQUEST AN INSPECTION</a>
+</div>
+</div>
+</section>
+
+<section class="section land">
+<div class="container land-grid">
+<img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=85" alt="Land and property development opportunity">
+<div>
+<span class="eyebrow">LAND & DEVELOPMENT</span>
+<h2>Discover Land and Development Opportunities.</h2>
+<p>Looking for land for your next project or investment? Contact FAMS Properties to discuss available opportunities and request further information.</p>
+<a href="#enquiry" class="btn">ENQUIRE ABOUT LAND</a>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">THE FAMS STANDARD</span>
+<h2>Why Work With FAMS Properties?</h2>
+</div>
+<div class="benefits">
+<div class="benefit"><h3>Customer Focus</h3><p>We listen to your property needs and enquiries.</p></div>
+<div class="benefit"><h3>Clear Communication</h3><p>We aim to make property enquiries straightforward.</p></div>
+<div class="benefit"><h3>Property Options</h3><p>Residential, commercial and land enquiries in one place.</p></div>
+<div class="benefit"><h3>Personal Assistance</h3><p>Connect with our team for guidance and viewing enquiries.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section enquiry-section" id="enquiry">
+<div class="container">
+<div class="enquiry">
+<span class="eyebrow">LET'S FIND YOUR PROPERTY</span>
+<h2>Property Enquiry Form</h2>
+<p>Tell us what you are looking for. Our property team will be able to follow up once enquiries are connected.</p>
+
+<form id="propertyForm">
+<div class="form-grid">
+<div class="field">
+<label for="name">Full Name</label>
+<input id="name" type="text" placeholder="Your full name" required>
+</div>
+<div class="field">
+<label for="phone">Phone Number</label>
+<input id="phone" type="tel" placeholder="Your phone number" required>
+</div>
+<div class="field">
+<label for="email">Email Address</label>
+<input id="email" type="email" placeholder="Your email address">
+</div>
+<div class="field">
+<label for="type">Property Type</label>
+<select id="type" required>
+<option value="">Select a service</option>
+<option>Residential House</option>
+<option>Apartment</option>
+<option>Commercial Property</option>
+<option>Land Sales & Acquisition</option>
+<option>Property Rentals</option>
+<option>Property Sales</option>
+<option>Interior Design & Decoration</option>
+<option>Furniture Selection & Home Furnishing</option>
+<option>Complete Home & Property Setup</option>
+<option>Other</option>
+</select>
+</div>
+<div class="field">
+<label for="purpose">Enquiry Type</label>
+<select id="purpose" required>
+<option value="">Select enquiry purpose</option>
+<option>Purchase a Property</option>
+<option>Rent a Property</option>
+<option>Sell a Property</option>
+<option>Land Acquisition</option>
+<option>Interior Design Service</option>
+<option>Decoration Service</option>
+<option>Furniture Selection</option>
+<option>Complete Home Furnishing</option>
+<option>Complete Property Setup</option>
+<option>Property Inspection</option>
+<option>General Enquiry</option>
+</select>
+</div>
+<div class="field">
+<label for="location">Preferred Location</label>
+<input id="location" type="text" placeholder="e.g. Ikeja, Lagos">
+</div>
+<div class="field full">
+<label for="budget">Estimated Budget</label>
+<input id="budget" type="text" placeholder="Enter your estimated budget (optional)">
+</div>
+<div class="field full">
+<label for="details">Additional Information</label>
+<textarea id="details" placeholder="Describe the property you are looking for"></textarea>
+</div>
+<div class="field full">
+<button type="submit">SUBMIT PROPERTY ENQUIRY</button>
+</div>
+</div>
+</form>
+<p id="formMessage" role="status"></p>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="container">
+<h2>Your Next Property Journey Starts Here.</h2>
+<p>Connect with FAMS Properties for property sales, rentals and land enquiries.</p>
+<a href="contact.html" class="btn">CONTACT FAMS GROUP</a>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<a href="index.html" class="brand footer-logo">
+  <img src="assets/fams–logo.png" alt="FAMS GROUP Logo" class="footer-site-logo">
+</a>
+<p>Connecting People, Businesses and Opportunities Worldwide.</p>
+<p>Mobility • Auto Sales • Logistics • Real Estate • Interior Design</p>
+</div>
+<div>
+<h3>Quick Links</h3>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="mobility.html">Vehicle Hire & Chauffeur Services</a>
+<a href="carsales.html">Auto Sales</a>
+<a href="logistics.html">Logistics</a>
+<a href="properties.html">Properties</a>
+<a href="contact.html">Contact Us</a>
+</div>
+<div>
+<h3>Properties</h3>
+<a href="#categories">Property Categories</a>
+<a href="#enquiry">Property Enquiry</a>
+<a href="projects.html">Projects</a>
+<a href="contact.html">Contact Us</a>
+</div>
+</div>
+<div class="copyright">&copy; <span id="year"></span> FAMS GROUP. All Rights Reserved.</div>
+</div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB2AUt3X06hWho2xsU9VhHU2gK30g9mc7I",
+  authDomain: "famsgroup-a5a56.firebaseapp.com",
+  projectId: "famsgroup-a5a56",
+  storageBucket: "famsgroup-a5a56.firebasestorage.app",
+  messagingSenderId: "996990552432",
+  appId: "1:996990552432:web:973fa3f713cba20bc5e7b5",
+  measurementId: "G-LNHVT550BT"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+
+const db = firebase.firestore();
+
+document.getElementById("propertyForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const form = this;
+  const button = form.querySelector('button[type="submit"], input[type="submit"]');
+  const message = document.getElementById("formMessage");
+
+  const customerName = document.getElementById("name").value.trim();
+  const customerPhone = document.getElementById("phone").value.trim();
+  const customerEmail = document.getElementById("email").value.trim();
+  const propertyType = document.getElementById("type").value;
+  const purpose = document.getElementById("purpose").value;
+  const location = document.getElementById("location").value.trim();
+  const budget = document.getElementById("budget").value.trim();
+  const details = document.getElementById("details").value.trim();
+
+  const requestDetails = [
+    "Property Type: " + propertyType,
+    "Enquiry Purpose: " + purpose,
+    "Preferred Location: " + location,
+    "Budget: " + budget,
+    "Additional Details: " + details
+  ].join("\n");
+
+  const enquiryData = {
+    customerName,
+    customerPhone,
+    customerEmail,
+    serviceType: "FAMS Properties - " + propertyType,
+    requestDetails,
+    status: "New Request",
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = "SUBMITTING...";
+  }
+
+  message.textContent = "Submitting your property enquiry...";
+
+  try {
+    const result = await db.collection("serviceRequests").add(enquiryData);
+
+    message.textContent =
+      "Thank you! Your property enquiry was submitted successfully. Reference: " + result.id;
+
+    form.reset();
+
+  } catch (error) {
+    console.error("Property enquiry error:", error);
+    message.textContent = "Unable to submit your enquiry. Please try again.";
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = "SUBMIT ENQUIRY";
+    }
+  }
+});
+</script>
+</body>
+</html>

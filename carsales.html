@@ -1,0 +1,1797 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAMS Auto Sales | FAMS GROUP</title>
+<meta name="description" content="Explore cars, SUVs, motorcycles, commercial vehicles and heavy-duty trucks at FAMS Auto Sales, a division of FAMS GROUP.">
+
+<style>
+:root {
+  --navy:#071a35;
+  --navy2:#102c50;
+  --gold:#d6ad55;
+  --white:#ffffff;
+  --light:#f4f6fa;
+  --text:#26364b;
+  --muted:#6d7888;
+  --blue:#0877c9;
+  --red:#d94a45;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:Arial, Helvetica, sans-serif;
+  color:var(--text);
+  background:#f5f7fb;
+  line-height:1.6;
+}
+
+a { text-decoration:none; }
+
+.topbar {
+  background:#06152b;
+  color:#fff;
+  padding:9px 5%;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  font-size:12px;
+}
+
+.topbar strong { color:var(--gold); }
+
+header {
+  background:#fff;
+  padding:15px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 4px 18px #071a3515;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  flex-shrink:0;
+  width:100px;
+  height:50px;
+}
+
+.logo img {
+  width:100%;
+  height:100%;
+  max-width:100px;
+  object-fit:contain;
+  display:block;
+}
+.footer-logo {
+  display:block;
+  width:145px;
+  height:60px;
+  margin-bottom:15px;
+}
+
+.footer-logo img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:19px;
+}
+
+nav a {
+  color:var(--navy);
+  font-size:13px;
+  font-weight:700;
+}
+
+nav a:hover { color:#b48a34; }
+
+.nav-button {
+  background:var(--navy);
+  color:#fff;
+  padding:11px 17px;
+  border-radius:4px;
+}
+
+.hero {
+  min-height:570px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  color:#fff;
+  background:var(--navy);
+}
+
+.hero-photo {
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+}
+
+.hero-photo div {
+  background-size:cover;
+  background-position:center;
+}
+
+.hero-photo .car-photo {
+  background-image:url("https://images.unsplash.com/photo-1727893344848-2ec8eba4bacd?auto=format&fit=crop&w=1800&q=85");
+}
+
+.hero-photo .bike-photo {
+  background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Bikes_world_showroom.jpg?width=1200");
+}
+
+.hero::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(3,17,37,.96),rgba(4,24,49,.79) 52%,rgba(4,24,49,.35)),
+    linear-gradient(0deg,rgba(3,17,37,.48),transparent);
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+  padding:80px 0;
+}
+
+.hero-label {
+  display:inline-block;
+  padding:8px 15px;
+  background:var(--gold);
+  color:#071a35;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:2px;
+  border-radius:3px;
+  margin-bottom:22px;
+}
+
+.hero h1 {
+  font-size:clamp(37px,6vw,68px);
+  line-height:1.08;
+  max-width:750px;
+  margin-bottom:20px;
+}
+
+.hero h1 span { color:var(--gold); }
+
+.hero p {
+  max-width:620px;
+  color:#e5eaf2;
+  font-size:16px;
+  margin-bottom:30px;
+}
+
+.hero-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:13px;
+}
+
+.btn {
+  display:inline-block;
+  padding:14px 23px;
+  border-radius:4px;
+  font-weight:800;
+  font-size:13px;
+  transition:.2s;
+}
+
+.btn-gold {
+  background:var(--gold);
+  color:#071a35;
+}
+
+.btn-white {
+  border:1px solid #fff;
+  color:#fff;
+}
+
+.btn:hover { transform:translateY(-3px); }
+
+.colour-strip {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  height:7px;
+}
+
+.colour-strip span:nth-child(1){background:#d6ad55;}
+.colour-strip span:nth-child(2){background:#0877c9;}
+.colour-strip span:nth-child(3){background:#d94a45;}
+.colour-strip span:nth-child(4){background:#19a889;}
+
+.stats {
+  background:#fff;
+  padding:25px 5%;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  text-align:center;
+}
+
+.stat strong {
+  display:block;
+  color:var(--navy);
+  font-size:23px;
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.section {
+  padding:70px 5%;
+}
+
+.section-heading {
+  text-align:center;
+  max-width:750px;
+  margin:0 auto 35px;
+}
+
+.section-heading .eyebrow {
+  color:#b18a36;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.section-heading h2 {
+  color:var(--navy);
+  font-size:clamp(27px,4vw,39px);
+  margin:8px 0 12px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.categories {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.category {
+  border:1px solid #e3e8ef;
+  background:#fff;
+  padding:22px 15px;
+  text-align:center;
+  border-radius:7px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.category:hover,.category.active {
+  background:var(--navy);
+  color:#fff;
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+
+.category .symbol {
+  font-size:31px;
+  display:block;
+  margin-bottom:8px;
+}
+
+.category strong { font-size:13px; }
+
+.catalogue {
+  background:#fff;
+}
+
+.catalogue-tools {
+  max-width:1200px;
+  margin:0 auto 30px;
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:12px;
+}
+
+.catalogue-tools input,
+.catalogue-tools select {
+  width:100%;
+  padding:14px;
+  border:1px solid #dce2ea;
+  border-radius:5px;
+  background:#fff;
+  font-size:14px;
+  color:var(--text);
+}
+
+.vehicle-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:23px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.vehicle-card {
+  background:#fff;
+  border:1px solid #e4e9ef;
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow:0 7px 24px #071a350a;
+  transition:.25s;
+}
+
+.vehicle-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px #071a3518;
+}
+
+.vehicle-image {
+  height:230px;
+  background:#e9edf2;
+  overflow:hidden;
+  position:relative;
+}
+
+.vehicle-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:.4s;
+}
+
+.vehicle-card:hover .vehicle-image img {
+  transform:scale(1.05);
+}
+
+.photo-tag {
+  position:absolute;
+  top:13px;
+  left:13px;
+  padding:6px 10px;
+  background:var(--gold);
+  color:var(--navy);
+  font-size:10px;
+  font-weight:900;
+  border-radius:3px;
+}
+
+.vehicle-info { padding:19px; }
+
+.vehicle-info small {
+  color:#b18a36;
+  font-weight:900;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.vehicle-info h3 {
+  color:var(--navy);
+  font-size:19px;
+  margin:5px 0 8px;
+}
+
+.vehicle-info p {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:15px;
+}
+
+.vehicle-bottom {
+  border-top:1px solid #edf0f4;
+  padding-top:14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.vehicle-bottom span {
+  font-size:11px;
+  color:#687486;
+}
+
+.enquire {
+  background:var(--navy);
+  color:#fff;
+  padding:9px 13px;
+  font-size:11px;
+  font-weight:800;
+  border-radius:4px;
+}
+
+.no-results {
+  display:none;
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+  grid-column:1/-1;
+}
+
+.other-models {
+  max-width:1200px;
+  margin:45px auto 0;
+  padding:25px;
+  background:#f5f7fb;
+  border-left:4px solid var(--gold);
+  border-radius:5px;
+}
+
+.other-models h3 {
+  color:var(--navy);
+  margin-bottom:12px;
+}
+
+.model-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.model-list span {
+  background:#fff;
+  border:1px solid #e1e6ed;
+  padding:8px 12px;
+  border-radius:20px;
+  font-size:12px;
+  color:#42536a;
+}
+
+.features {
+  background:var(--navy);
+  color:#fff;
+}
+
+.features .section-heading h2 { color:#fff; }
+.features .section-heading p { color:#c8d2df; }
+
+.feature-grid {
+  max-width:1150px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.feature {
+  padding:25px;
+  background:#ffffff0c;
+  border:1px solid #ffffff22;
+  border-radius:7px;
+}
+
+.feature b {
+  display:block;
+  color:var(--gold);
+  font-size:18px;
+  margin-bottom:9px;
+}
+
+.feature p {
+  color:#d4dce7;
+  font-size:13px;
+}
+
+.contact-banner {
+  background:linear-gradient(115deg,#d6ad55,#f2d58c);
+  padding:55px 5%;
+  text-align:center;
+  color:var(--navy);
+}
+
+.contact-banner h2 {
+  font-size:clamp(25px,4vw,37px);
+  margin-bottom:10px;
+}
+
+.contact-banner p {
+  margin-bottom:20px;
+  font-size:14px;
+}
+
+.contact-banner a {
+  display:inline-block;
+  background:var(--navy);
+  color:#fff;
+  padding:14px 23px;
+  border-radius:4px;
+  font-weight:800;
+}
+
+footer {
+  background:#06152b;
+  color:#d5deea;
+  padding:40px 5% 20px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:30px;
+  max-width:1200px;
+  margin:auto;
+}
+
+footer h3,footer h4 {
+  color:#fff;
+  margin-bottom:13px;
+}
+
+footer p,footer a {
+  color:#b9c5d4;
+  font-size:13px;
+}
+
+footer a {
+  display:block;
+  margin:7px 0;
+}
+
+footer a:hover { color:var(--gold); }
+
+.copyright {
+  border-top:1px solid #ffffff20;
+  text-align:center;
+  margin-top:30px;
+  padding-top:18px;
+  font-size:11px;
+  color:#aab6c5;
+}
+
+.photo-credits {
+  max-width:1200px;
+  margin:22px auto 0;
+  font-size:10px;
+  color:#aab6c5;
+  line-height:1.8;
+}
+
+.photo-credits a {
+  display:inline;
+  color:#e4c477;
+  text-decoration:underline;
+}
+
+@media(max-width:850px) {
+  header { align-items:flex-start; flex-direction:column; }
+  nav { gap:12px; }
+  .vehicle-grid { grid-template-columns:repeat(2,1fr); }
+  .categories { grid-template-columns:repeat(2,1fr); }
+  .feature-grid { grid-template-columns:1fr 1fr; }
+}
+
+@media(max-width:560px) {  
+    .logo {
+    width:85px;
+    height:42px;
+  }
+  .topbar { justify-content:center; text-align:center; }
+  nav { gap:10px; }
+  nav a { font-size:11px; }
+  .nav-button { padding:8px 10px; }
+  .hero { min-height:510px; }
+  .hero-photo { grid-template-columns:1fr; }
+  .hero-photo .bike-photo { display:none; }
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .catalogue-tools { grid-template-columns:1fr; }
+  .vehicle-grid { grid-template-columns:1fr; }
+  .feature-grid { grid-template-columns:1fr; }
+  .footer-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+
+<header>
+  <a href="index.html" class="logo">
+    <img src="assets/fams–logo.png" alt="FAMS GROUP Logo">
+  </a>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="mobility.html">Car Hire</a>
+    <a href="carsales.html">Auto Sales</a>
+    <a href="logistics.html">Logistics</a>
+    <a href="properties.html">Properties</a>
+    <a href="contact.html" class="nav-button">Contact Us</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-photo">
+    <div class="car-photo"></div>
+    <div class="bike-photo"></div>
+  </div>
+
+  <div class="hero-content">
+    <span class="hero-label">FAMS GROUP • AUTO SALES</span>
+    <h1>Drive Your Dreams.<br><span>Ride Beyond Limits.</span></h1>
+    <p>
+      Explore cars, luxury SUVs, motorcycles, pickups,
+      commercial vehicles and heavy-duty trucks.
+      Discover your next vehicle with FAMS Auto Sales.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#catalogue" class="btn btn-gold">EXPLORE VEHICLES</a>
+      <a href="https://wa.me/2348132888576?text=Hello%20FAMS%20GROUP%2C%20I%20am%20interested%20in%20your%20Auto%20Sales%20services."
+         class="btn btn-white">CONTACT SALES</a>
+    </div>
+  </div>
+</section>
+
+<div class="colour-strip">
+  <span></span><span></span><span></span><span></span>
+</div>
+
+<section class="stats">
+  <div class="stat">
+    <strong>Cars</strong>
+    <span>Luxury and everyday vehicles</span>
+  </div>
+  <div class="stat">
+    <strong>SUVs</strong>
+    <span>Premium and family SUVs</span>
+  </div>
+  <div class="stat">
+    <strong>Bikes</strong>
+    <span>Motorcycles and scooters</span>
+  </div>
+  <div class="stat">
+    <strong>Trucks</strong>
+    <span>Commercial and heavy-duty</span>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <span class="eyebrow">EXPLORE OUR COLLECTION</span>
+    <h2>Find the Right Vehicle</h2>
+    <p>
+      Browse our vehicle categories and contact our sales team
+      to enquire about a particular make or model.
+    </p>
+  </div>
+
+  <div class="categories">
+    <div class="category active" data-category="all">
+      <span class="symbol">🚘</span>
+      <strong>All Vehicles</strong>
+    </div>
+    <div class="category" data-category="cars">
+      <span class="symbol">🚗</span>
+      <strong>Cars & Sedans</strong>
+    </div>
+    <div class="category" data-category="suv">
+      <span class="symbol">🚙</span>
+      <strong>SUVs & Luxury</strong>
+    </div>
+    <div class="category" data-category="bikes">
+      <span class="symbol">🏍️</span>
+      <strong>Motorcycles & Bikes</strong>
+    </div>
+    <div class="category" data-category="pickup">
+      <span class="symbol">🛻</span>
+      <strong>Pickups</strong>
+    </div>
+    <div class="category" data-category="commercial">
+      <span class="symbol">🚐</span>
+      <strong>Commercial Vehicles</strong>
+    </div>
+    <div class="category" data-category="trucks">
+      <span class="symbol">🚛</span>
+      <strong>Heavy-Duty Trucks</strong>
+    </div>
+    <div class="category" data-category="trailers">
+      <span class="symbol">🚚</span>
+      <strong>Tractor Heads & Trailers</strong>
+    </div>
+  </div>
+</section>
+
+<section class="section catalogue" id="catalogue">
+  <div class="section-heading">
+    <span class="eyebrow">VEHICLE SHOWCASE</span>
+    <h2>Explore Featured Models</h2>
+    <p>
+      
+      These are illustrative reference photographs of the vehicle models identified. They do not confirm current stock or availability. Contact FAMS GROUP to enquire about brand-new or fairly used options.
+    </p>
+  </div>
+
+  <div class="catalogue-tools">
+    <input type="search" id="searchInput"
+      placeholder="Search vehicle make or model...">
+
+    <select id="categorySelect">
+  <option value="all">All Categories</option>
+  <option value="cars">Cars & Sedans</option>
+  <option value="suv">SUVs & Luxury</option>
+  <option value="bikes">Motorcycles & Bikes</option>
+  <option value="pickup">Pickups</option>
+  <option value="commercial">Commercial Vehicles</option>
+  <option value="trucks">Heavy-Duty Trucks</option>
+  <option value="trailers">Tractor Heads & Trailers</option>
+</select>
+    <select id="conditionSelect">
+      <option value="all">Any Condition</option>
+      <option value="Brand New">Brand New</option>
+      <option value="Fairly Used">Fairly Used</option>
+    </select>
+  </div>
+
+  <div class="vehicle-grid" id="vehicleGrid">
+
+    <article class="vehicle-card" data-category="suv"
+      data-name="toyota land cruiser 300"
+      data-condition="both">
+      <div class="vehicle-image">
+        <img loading="lazy"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Land_Cruiser_300.jpg?width=1200"
+          alt="Toyota Land Cruiser 300"
+          onerror="this.style.display='none'">
+        <span class="photo-tag">LUXURY SUV</span>
+      </div>
+      <div class="vehicle-info">
+        <small>TOYOTA</small>
+        <h3>Land Cruiser 300</h3>
+        <p>Premium full-size SUV. Enquire about available specifications and condition.</p>
+        <div class="vehicle-bottom">
+          <span>New / Fairly Used enquiries</span>
+          <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Toyota%20Land%20Cruiser%20300.">Enquire</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="vehicle-card" data-category="suv"
+      data-name="toyota land cruiser prado"
+      data-condition="both">
+      <div class="vehicle-image">
+        <img loading="lazy"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/TLCP_J250_front.jpg?width=1200"
+          alt="Toyota Land Cruiser Prado J250"
+          onerror="this.style.display='none'">
+        <span class="photo-tag">SUV</span>
+      </div>
+      <div class="vehicle-info">
+        <small>TOYOTA</small>
+        <h3>Land Cruiser Prado</h3>
+        <p>Land Cruiser Prado J250 reference photograph.</p>
+        <div class="vehicle-bottom">
+          <span>New / Fairly Used enquiries</span>
+          <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Toyota%20Prado.">Enquire</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="vehicle-card" data-category="cars"
+      data-name="mercedes benz s class"
+      data-condition="both">
+      <div class="vehicle-image">
+        <img loading="lazy"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_S-Class_W223_black.jpg?width=1200"
+          alt="Mercedes-Benz S-Class W223"
+          onerror="this.style.display='none'">
+        <span class="photo-tag">EXECUTIVE LUXURY</span>
+      </div>
+      <div class="vehicle-info">
+        <small>MERCEDES-BENZ</small>
+        <h3>S-Class</h3>
+        <p>Premium executive saloon reference photograph.</p>
+        <div class="vehicle-bottom">
+          <span>New / Fairly Used enquiries</span>
+          <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Mercedes-Benz%20S-Class.">Enquire</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="vehicle-card" data-category="suv"
+      data-name="bmw x7"
+      data-condition="both">
+      <div class="vehicle-image">
+        <img loading="lazy"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/BMW_X7_G07_white_%281%29.jpg?width=1200"
+          alt="BMW X7 G07"
+          onerror="this.style.display='none'">
+        <span class="photo-tag">PREMIUM SUV</span>
+      </div>
+      <div class="vehicle-info">
+        <small>BMW</small>
+        <h3>X7</h3>
+        <p>BMW X7 G07 luxury SUV reference photograph.</p>
+        <div class="vehicle-bottom">
+          <span>New / Fairly Used enquiries</span>
+          <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20BMW%20X7.">Enquire</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="vehicle-card" data-category="bikes"
+      data-name="honda cbr1000rr"
+      data-condition="both">
+      <div class="vehicle-image">
+        <img loading="lazy"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/HondaCBR1000RR-001.jpg?width=1000"
+          alt="Honda CBR1000RR motorcycle"
+          onerror="this.style.display='none'">
+        <span class="photo-tag">SPORT MOTORCYCLE</span>
+      </div>
+      <div class="vehicle-info">
+        <small>HONDA</small>
+        <h3>CBR1000RR</h3>
+        <p>Honda CBR1000RR sport motorcycle reference photograph.</p>
+        <div class="vehicle-bottom">
+          <span>New / Fairly Used enquiries</span>
+          <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Honda%20CBR1000RR.">Enquire</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="vehicle-card" data-category="bikes"
+      data-name="yamaha mt 07"
+      data-condition="both">
+      <div class="vehicle-image">
+        <img loading="lazy"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Yamaha_MT-07_2025.jpg?width=1000"
+          alt="Yamaha MT-07 motorcycle"
+          onerror="this.style.display='none'">
+        <span class="photo-tag">NAKED MOTORCYCLE</span>
+      </div>
+      <div class="vehicle-info">
+        <small>YAMAHA</small>
+        <h3>MT-07</h3>
+        <p>Yamaha MT-07 motorcycle reference photograph.</p>
+        <div class="vehicle-bottom">
+          <span>New / Fairly Used enquiries</span>
+          <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Yamaha%20MT-07.">Enquire</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="vehicle-card" data-category="trucks"
+      data-name="volvo fh16"
+      data-condition="both">
+      <div class="vehicle-image">
+        <img loading="lazy"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Volvo_FH16_%282024%29.jpg?width=1200"
+          alt="Volvo FH16 heavy-duty truck"
+          onerror="this.style.display='none'">
+        <span class="photo-tag">HEAVY-DUTY</span>
+      </div>
+      <div class="vehicle-info">
+        <small>VOLVO TRUCKS</small>
+        <h3>FH16</h3>
+        <p>Volvo FH16 heavy-duty truck reference photograph.</p>
+        <div class="vehicle-bottom">
+          <span>New / Fairly Used enquiries</span>
+          <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Volvo%20FH16.">Enquire</a>
+                  </div>
+      </div>
+    </article>
+    
+    <!-- TOYOTA HILUX -->
+    <article class="vehicle-card" data-category="pickup"
+      data-name="toyota hilux"
+      data-condition="both">
+      <div class="vehicle-image">
+        <img loading="lazy"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Hilux_KUN15_2.5_J_Super_White_II_01.jpg?width=1200"
+          alt="Toyota Hilux pickup truck"
+          onerror="this.style.display='none'">
+        <span class="photo-tag">PICKUP</span>
+      </div>
+      <div class="vehicle-info">
+        <small>TOYOTA</small>
+        <h3>Hilux</h3>
+        <p>Durable pickup truck for business, utility and everyday transport. Reference photograph only.</p>
+        <div class="vehicle-bottom">
+          <span>New / Fairly Used enquiries</span>
+          <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Toyota%20Hilux.">Enquire</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- FORD RANGER -->
+    <article class="vehicle-card" data-category="pickup"
+      data-name="ford ranger"
+      data-condition="both">
+      <div class="vehicle-image">
+        <img loading="lazy"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Ford_Ranger_III_FL_Oxford_White_%281%29.jpg?width=1200"
+          alt="Ford Ranger pickup truck"
+          onerror="this.style.display='none'">
+        <span class="photo-tag">PICKUP</span>
+      </div>
+      <div class="vehicle-info">
+        <small>FORD</small>
+        <h3>Ranger</h3>
+        <p>Versatile pickup truck for work, utility and personal use. Reference photograph only.</p>
+        <div class="vehicle-bottom">
+          <span>New / Fairly Used enquiries</span>
+          <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Ford%20Ranger.">Enquire</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- MITSUBISHI L200 -->
+    <article class="vehicle-card" data-category="pickup"
+      data-name="mitsubishi l200"
+      data-condition="both">
+      <div class="vehicle-image">
+        <img loading="lazy"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/2019_Mitsubishi_L200_Katana_CR.jpg?width=1200"
+          alt="Mitsubishi L200 pickup truck"
+          onerror="this.style.display='none'">
+        <span class="photo-tag">PICKUP</span>
+      </div>
+      <div class="vehicle-info">
+        <small>MITSUBISHI</small>
+        <h3>L200</h3>
+        <p>Practical pickup truck designed for utility and demanding transport needs. Reference photograph only.</p>
+        <div class="vehicle-bottom">
+          <span>New / Fairly Used enquiries</span>
+          <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Mitsubishi%20L200.">Enquire</a>
+        </div>
+      </div>
+    </article>
+    
+<!-- TOYOTA CAMRY -->
+<article class="vehicle-card" data-category="cars" data-name="toyota camry" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota-Camry-2018.jpg?width=1200" alt="Toyota Camry" onerror="this.style.display='none'">
+    <span class="photo-tag">SEDAN</span>
+  </div>
+  <div class="vehicle-info">
+    <small>TOYOTA</small>
+    <h3>Camry</h3>
+    <p>Comfortable and stylish midsize sedan. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Toyota%20Camry.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- TOYOTA COROLLA -->
+<article class="vehicle-card" data-category="cars" data-name="toyota corolla" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/2020_Toyota_Corolla_SE.jpg?width=1200" alt="Toyota Corolla" onerror="this.style.display='none'">
+    <span class="photo-tag">SEDAN</span>
+  </div>
+  <div class="vehicle-info">
+    <small>TOYOTA</small>
+    <h3>Corolla</h3>
+    <p>Practical and economical compact sedan. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Toyota%20Corolla.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- HONDA ACCORD -->
+<article class="vehicle-card" data-category="cars" data-name="honda accord" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/2023_Honda_Accord_2.0_front.jpg?width=1200" alt="Honda Accord" onerror="this.style.display='none'">
+    <span class="photo-tag">EXECUTIVE SEDAN</span>
+  </div>
+  <div class="vehicle-info">
+    <small>HONDA</small>
+    <h3>Accord</h3>
+    <p>Modern executive sedan with a spacious interior. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Honda%20Accord.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- LEXUS ES -->
+<article class="vehicle-card" data-category="cars" data-name="lexus es" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lexus_ES_(XV70)_01.jpg?width=1200" alt="Lexus ES" onerror="this.style.display='none'">
+    <span class="photo-tag">LUXURY SEDAN</span>
+  </div>
+  <div class="vehicle-info">
+    <small>LEXUS</small>
+    <h3>ES</h3>
+    <p>Refined luxury sedan with premium styling. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Lexus%20ES.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- BMW 5 SERIES -->
+<article class="vehicle-card" data-category="cars" data-name="bmw 5 series" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/BMW_G30_5-series.jpg?width=1200" alt="BMW 5 Series" onerror="this.style.display='none'">
+    <span class="photo-tag">EXECUTIVE LUXURY</span>
+  </div>
+  <div class="vehicle-info">
+    <small>BMW</small>
+    <h3>5 Series</h3>
+    <p>Premium executive saloon with distinctive BMW styling. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20BMW%205%20Series.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- MERCEDES-BENZ GLE -->
+<article class="vehicle-card" data-category="suv" data-name="mercedes benz gle" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_GLE300d_4MATIC_%28W167%29_front.jpg" alt="Mercedes-Benz GLE" onerror="this.style.display='none'">
+    <span class="photo-tag">LUXURY SUV</span>
+  </div>
+  <div class="vehicle-info">
+    <small>MERCEDES-BENZ</small>
+    <h3>GLE</h3>
+    <p>Luxury SUV combining elegant styling, comfort and versatility. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Mercedes-Benz%20GLE.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- LEXUS LX 600 -->
+<article class="vehicle-card" data-category="suv" data-name="lexus lx 600" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/2023_Lexus_LX_600%2C_front_6.13.24.jpg" alt="Lexus LX 600" onerror="this.style.display='none'">
+    <span class="photo-tag">PREMIUM LUXURY SUV</span>
+  </div>
+  <div class="vehicle-info">
+    <small>LEXUS</small>
+    <h3>LX 600</h3>
+    <p>Premium full-size luxury SUV with commanding design and refined comfort. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Lexus%20LX%20600.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- HYUNDAI TUCSON -->
+<article class="vehicle-card" data-category="suv" data-name="hyundai tucson" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/2022_Hyundai_Tucson_SEL,_front_5.2.22.jpg" alt="Hyundai Tucson" onerror="this.style.display='none'">
+    <span class="photo-tag">MODERN SUV</span>
+  </div>
+  <div class="vehicle-info">
+    <small>HYUNDAI</small>
+    <h3>Tucson</h3>
+    <p>Modern SUV offering stylish design, comfort and everyday versatility. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Hyundai%20Tucson.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- NISSAN X-TRAIL -->
+<article class="vehicle-card" data-category="suv" data-name="nissan x-trail" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Nissan_X-Trail_%E2%80%93_front-left_view.jpg" alt="Nissan X-Trail" onerror="this.style.display='none'">
+    <span class="photo-tag">FAMILY SUV</span>
+  </div>
+  <div class="vehicle-info">
+    <small>NISSAN</small>
+    <h3>X-Trail</h3>
+    <p>Versatile SUV designed for comfort, family travel and everyday driving. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Nissan%20X-Trail.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- KIA SPORTAGE -->
+<article class="vehicle-card" data-category="suv" data-name="kia sportage" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kia_Sportage_Front.JPG" alt="Kia Sportage" onerror="this.style.display='none'">
+    <span class="photo-tag">MODERN SUV</span>
+  </div>
+  <div class="vehicle-info">
+    <small>KIA</small>
+    <h3>Sportage</h3>
+    <p>Stylish and versatile SUV designed for comfort and everyday driving. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Kia%20Sportage.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- HONDA CR-V -->
+<article class="vehicle-card" data-category="suv" data-name="honda cr-v" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Honda_CRV_2016_EX-L_AWD_Front_view.jpg" alt="Honda CR-V" onerror="this.style.display='none'">
+    <span class="photo-tag">FAMILY SUV</span>
+  </div>
+  <div class="vehicle-info">
+    <small>HONDA</small>
+    <h3>CR-V</h3>
+    <p>Practical and comfortable SUV designed for family and everyday travel. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Honda%20CR-V.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- FORD EXPLORER -->
+<article class="vehicle-card" data-category="suv" data-name="ford explorer" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/2020_Ford_Explorer_XLT_02-15-2020_Front.jpg" alt="Ford Explorer" onerror="this.style.display='none'">
+    <span class="photo-tag">PREMIUM SUV</span>
+  </div>
+  <div class="vehicle-info">
+    <small>FORD</small>
+    <h3>Explorer</h3>
+    <p>Spacious SUV combining versatility, comfort and modern styling. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Ford%20Explorer.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- TOYOTA HIACE -->
+<article class="vehicle-card" data-category="commercial" data-name="toyota hiace" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota%20Hiace%20%2844813248774%29.jpg" alt="Toyota Hiace" onerror="this.style.display='none'">
+    <span class="photo-tag">COMMERCIAL VAN</span>
+  </div>
+  <div class="vehicle-info">
+    <small>TOYOTA</small>
+    <h3>Hiace</h3>
+    <p>Versatile commercial van for passenger transport and business use. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Toyota%20Hiace.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- MERCEDES-BENZ SPRINTER -->
+<article class="vehicle-card" data-category="commercial" data-name="mercedes benz sprinter" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz%20Sprinter.jpg" alt="Mercedes-Benz Sprinter" onerror="this.style.display='none'">
+    <span class="photo-tag">PREMIUM COMMERCIAL VAN</span>
+  </div>
+  <div class="vehicle-info">
+    <small>MERCEDES-BENZ</small>
+    <h3>Sprinter</h3>
+    <p>Professional commercial van suited to passenger and business transport. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Mercedes-Benz%20Sprinter.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- SCANIA R-SERIES -->
+<article class="vehicle-card" data-category="trucks" data-name="scania r series" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Scania_R500.jpg" alt="Scania R-Series Truck" onerror="this.style.display='none'">
+    <span class="photo-tag">HEAVY-DUTY TRUCK</span>
+  </div>
+  <div class="vehicle-info">
+    <small>SCANIA</small>
+    <h3>R-Series</h3>
+    <p>Heavy-duty truck designed for demanding commercial transport operations. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Scania%20R-Series.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- MAN TGX -->
+<article class="vehicle-card" data-category="trucks" data-name="man tgx" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/2013031601_MAN_TGX.png" alt="MAN TGX Truck" onerror="this.style.display='none'">
+    <span class="photo-tag">HEAVY-DUTY TRUCK</span>
+  </div>
+  <div class="vehicle-info">
+    <small>MAN</small>
+    <h3>TGX</h3>
+    <p>Heavy-duty tractor truck designed for demanding transport operations. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20MAN%20TGX.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- MERCEDES-BENZ ACTROS -->
+<article class="vehicle-card" data-category="trucks" data-name="mercedes benz actros" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_Actros_truck.jpg" alt="Mercedes-Benz Actros" onerror="this.style.display='none'">
+    <span class="photo-tag">PREMIUM HEAVY TRUCK</span>
+  </div>
+  <div class="vehicle-info">
+    <small>MERCEDES-BENZ</small>
+    <h3>Actros</h3>
+    <p>Powerful commercial truck built for long-distance and heavy transport. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Mercedes-Benz%20Actros.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- SINOTRUK HOWO -->
+<article class="vehicle-card" data-category="trucks" data-name="sinotruk howo" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sinotruk_Howo_Truck.jpg" alt="Sinotruk HOWO Truck" onerror="this.style.display='none'">
+    <span class="photo-tag">COMMERCIAL HEAVY TRUCK</span>
+  </div>
+  <div class="vehicle-info">
+    <small>SINOTRUK</small>
+    <h3>HOWO</h3>
+    <p>Heavy commercial truck for demanding transportation and industrial applications. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Sinotruk%20HOWO.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- HONDA AFRICA TWIN -->
+<article class="vehicle-card" data-category="bikes" data-name="honda africa twin" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Honda_Africatwin.jpg" alt="Honda Africa Twin" onerror="this.style.display='none'">
+    <span class="photo-tag">ADVENTURE MOTORCYCLE</span>
+  </div>
+  <div class="vehicle-info">
+    <small>HONDA</small>
+    <h3>Africa Twin</h3>
+    <p>Adventure motorcycle associated with touring and off-road riding. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Honda%20Africa%20Twin.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- YAMAHA YZF-R1 -->
+<article class="vehicle-card" data-category="bikes" data-name="yamaha yzf r1" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Yamaha_YZF-R1.jpg" alt="Yamaha YZF-R1" onerror="this.style.display='none'">
+    <span class="photo-tag">SUPERSPORT MOTORCYCLE</span>
+  </div>
+  <div class="vehicle-info">
+    <small>YAMAHA</small>
+    <h3>YZF-R1</h3>
+    <p>High-performance supersport motorcycle with distinctive racing design. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Yamaha%20YZF-R1.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- SUZUKI GSX-R1000 -->
+<article class="vehicle-card" data-category="bikes" data-name="suzuki gsx-r1000" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Suzuki_gsx-r1000.jpg" alt="Suzuki GSX-R1000" onerror="this.style.display='none'">
+    <span class="photo-tag">SUPERSPORT MOTORCYCLE</span>
+  </div>
+  <div class="vehicle-info">
+    <small>SUZUKI</small>
+    <h3>GSX-R1000</h3>
+    <p>High-performance sport motorcycle with distinctive racing-inspired styling. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Suzuki%20GSX-R1000.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- KAWASAKI NINJA ZX-10R -->
+<article class="vehicle-card" data-category="bikes" data-name="kawasaki ninja zx-10r" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kawasaki%20ZX10R.JPG" alt="Kawasaki Ninja ZX-10R" onerror="this.style.display='none'">
+    <span class="photo-tag">SUPERSPORT MOTORCYCLE</span>
+  </div>
+  <div class="vehicle-info">
+    <small>KAWASAKI</small>
+    <h3>Ninja ZX-10R</h3>
+    <p>Performance-focused supersport motorcycle with aggressive styling. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Kawasaki%20Ninja%20ZX-10R.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- BAJAJ BOXER -->
+<article class="vehicle-card" data-category="bikes" data-name="bajaj boxer" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bajaj%20Boxer%20BM%20150.jpg" alt="Bajaj Boxer" onerror="this.style.display='none'">
+    <span class="photo-tag">UTILITY MOTORCYCLE</span>
+  </div>
+  <div class="vehicle-info">
+    <small>BAJAJ</small>
+    <h3>Boxer</h3>
+    <p>Practical motorcycle suited to everyday commuting and utility transport. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Bajaj%20Boxer.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- ZERO DS ELECTRIC MOTORCYCLE -->
+<article class="vehicle-card" data-category="bikes" data-name="zero ds electric motorcycle" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/ZeroDS.jpg?width=1200" alt="Zero DS Electric Motorcycle" onerror="this.style.display='none'">
+    <span class="photo-tag">ELECTRIC MOTORCYCLE</span>
+  </div>
+  <div class="vehicle-info">
+    <small>ZERO MOTORCYCLES</small>
+    <h3>DS</h3>
+    <p>Electric dual-sport motorcycle designed for versatile road and adventure riding. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>Electric Motorcycle Enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Zero%20DS%20electric%20motorcycle.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- LIVEWIRE S2 DEL MAR -->
+<article class="vehicle-card" data-category="bikes" data-name="livewire s2 del mar electric motorcycle" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/LiveWire_S2_Del_Mar_SMCO_66.jpg?width=1200" alt="LiveWire S2 Del Mar Electric Motorcycle" onerror="this.style.display='none'">
+    <span class="photo-tag">PREMIUM ELECTRIC BIKE</span>
+  </div>
+  <div class="vehicle-info">
+    <small>LIVEWIRE</small>
+    <h3>S2 Del Mar</h3>
+    <p>Modern electric motorcycle with distinctive urban styling. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>Electric Motorcycle Enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20LiveWire%20S2%20Del%20Mar.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- ENERGICA EGO -->
+<article class="vehicle-card" data-category="bikes" data-name="energica ego electric motorcycle" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Energica_Ego_Fully_Charged_Europe_2022_02.JPG?width=1200" alt="Energica Ego Electric Motorcycle" onerror="this.style.display='none'">
+    <span class="photo-tag">ELECTRIC SUPERBIKE</span>
+  </div>
+  <div class="vehicle-info">
+    <small>ENERGICA</small>
+    <h3>Ego</h3>
+    <p>Electric sport motorcycle featuring superbike-inspired design and performance. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>Electric Motorcycle Enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Energica%20Ego.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- SUPER SOCO TC MAX -->
+<article class="vehicle-card" data-category="bikes" data-name="super soco tc max electric motorcycle" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lyon_-_Super_Soco_TC_Max_%28sept_2023%29.jpg?width=1200" alt="Super Soco TC Max Electric Motorcycle" onerror="this.style.display='none'">
+    <span class="photo-tag">ELECTRIC COMMUTER BIKE</span>
+  </div>
+  <div class="vehicle-info">
+    <small>SUPER SOCO</small>
+    <h3>TC Max</h3>
+    <p>Electric motorcycle with classic-inspired styling for urban mobility. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>Electric Motorcycle Enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Super%20Soco%20TC%20Max.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- ZERO FXE -->
+<article class="vehicle-card" data-category="bikes" data-name="zero fxe electric motorcycle" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Zero%2C_BAS_24%2C_Brussels_%28P1170326-RR%29.jpg?width=1200" alt="Zero FXE Electric Motorcycle" onerror="this.style.display='none'">
+    <span class="photo-tag">ELECTRIC SUPERMOTO</span>
+  </div>
+  <div class="vehicle-info">
+    <small>ZERO MOTORCYCLES</small>
+    <h3>FXE</h3>
+    <p>Electric supermoto motorcycle with contemporary styling. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>Electric Motorcycle Enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Zero%20FXE.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- BMW CE 04 ELECTRIC SCOOTER -->
+<article class="vehicle-card" data-category="bikes" data-name="bmw ce 04 electric scooter" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/BMW_CE04_Avantgarde.png" alt="BMW CE 04 Electric Scooter" onerror="this.style.display='none'">
+    <span class="photo-tag">PREMIUM ELECTRIC SCOOTER</span>
+  </div>
+  <div class="vehicle-info">
+    <small>BMW MOTORRAD</small>
+    <h3>CE 04</h3>
+    <p>Futuristic electric scooter with distinctive modern styling. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>Electric Scooter Enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20BMW%20CE%2004%20electric%20scooter.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- NIU UQI SPORT -->
+<article class="vehicle-card" data-category="bikes" data-name="niu uqi sport electric scooter" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Niu_UQi_Sport_Electric_Scooter.jpg" alt="NIU UQi Sport Electric Scooter" onerror="this.style.display='none'">
+    <span class="photo-tag">SMART ELECTRIC SCOOTER</span>
+  </div>
+  <div class="vehicle-info">
+    <small>NIU</small>
+    <h3>UQi Sport</h3>
+    <p>Compact electric scooter designed for convenient urban mobility. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>Electric Scooter Enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20NIU%20UQi%20Sport.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- NIU N1 -->
+<article class="vehicle-card" data-category="bikes" data-name="niu n1 electric scooter" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/NIU_N1_smart_electric_scooter_on_a_parking_lot_in_Vienna_%2846621414665%29.jpg" alt="NIU N1 Electric Scooter" onerror="this.style.display='none'">
+    <span class="photo-tag">URBAN ELECTRIC SCOOTER</span>
+  </div>
+  <div class="vehicle-info">
+    <small>NIU</small>
+    <h3>N1</h3>
+    <p>Electric step-through scooter designed for everyday city transportation. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>Electric Scooter Enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20NIU%20N1%20electric%20scooter.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- GOGORO SMART SCOOTER -->
+<article class="vehicle-card" data-category="bikes" data-name="gogoro smart electric scooter" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Gogoro_Smart_Electric_Scooter_%2823850523273%29.jpg" alt="Gogoro Smart Electric Scooter" onerror="this.style.display='none'">
+    <span class="photo-tag">SMART ELECTRIC MOBILITY</span>
+  </div>
+  <div class="vehicle-info">
+    <small>GOGORO</small>
+    <h3>Smart Scooter</h3>
+    <p>Modern electric scooter developed for connected urban transportation. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>Electric Scooter Enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Gogoro%20Smart%20Scooter.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- SUPER SOCO CPX -->
+<article class="vehicle-card" data-category="bikes" data-name="super soco cpx electric scooter" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/2024_SuperSoco_CPX.jpg" alt="Super Soco CPX Electric Scooter" onerror="this.style.display='none'">
+    <span class="photo-tag">ELECTRIC TOURING SCOOTER</span>
+  </div>
+  <div class="vehicle-info">
+    <small>SUPER SOCO</small>
+    <h3>CPX</h3>
+    <p>Electric maxi-scooter designed for practical urban and longer-distance mobility. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>Electric Scooter Enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Super%20Soco%20CPX.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- MITSUBISHI L200 -->
+<article class="vehicle-card" data-category="pickup" data-name="mitsubishi l200" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/2019%20Mitsubishi%20L200%20Katana%20CR.jpg" alt="Mitsubishi L200" onerror="this.style.display='none'">
+    <span class="photo-tag">DOUBLE-CAB PICKUP</span>
+  </div>
+  <div class="vehicle-info">
+    <small>MITSUBISHI</small>
+    <h3>L200</h3>
+    <p>Versatile pickup truck designed for utility, business and everyday transport. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Mitsubishi%20L200.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+<!-- TOYOTA LAND CRUISER PRADO -->
+<article class="vehicle-card" data-category="suv" data-name="toyota land cruiser prado" data-condition="both">
+  <div class="vehicle-image">
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota%20Land-Cruiser%20Prado.jpg" alt="Toyota Land Cruiser Prado" onerror="this.style.display='none'">
+    <span class="photo-tag">PREMIUM SUV</span>
+  </div>
+  <div class="vehicle-info">
+    <small>TOYOTA</small>
+    <h3>Land Cruiser Prado</h3>
+    <p>Premium SUV combining comfort, capability and commanding road presence. Reference photograph only.</p>
+    <div class="vehicle-bottom">
+      <span>New / Fairly Used enquiries</span>
+      <a class="enquire" href="https://wa.me/2348132888576?text=I%20am%20interested%20in%20the%20Toyota%20Land%20Cruiser%20Prado.">Enquire</a>
+    </div>
+  </div>
+</article>
+
+  <p class="no-results" id="noResults">
+    No featured photograph matches your search. Contact our sales team to enquire about other models.
+  </p>
+
+  <div class="other-models">
+    <h3>Other Makes and Models Available for Enquiry</h3>
+    <div class="model-list">
+      <span>Toyota Camry</span>
+      <span>Toyota Corolla</span>
+      <span>Mercedes-Benz GLE</span>
+      <span>Lexus ES</span>
+      <span>Lexus LX 600</span>
+      <span>BMW 5 Series</span>
+      <span>Honda Accord</span>
+      <span>Honda CR-V</span>
+      <span>Hyundai Sonata</span>
+      <span>Hyundai Tucson</span>
+      <span>Nissan Altima</span>
+      <span>Nissan X-Trail</span>
+      <span>Kia K5</span>
+      <span>Kia Sportage</span>
+      <span>Ford Explorer</span>
+      <span>Ford Ranger</span>
+      <span>Toyota Hilux</span>
+      <span>Mitsubishi L200</span>
+      <span>Honda Africa Twin</span>
+      <span>Honda CG125</span>
+      <span>Yamaha YZF-R1</span>
+      <span>Suzuki GSX-R1000</span>
+      <span>Kawasaki Ninja ZX-10R</span>
+      <span>Bajaj Boxer</span>
+      <span>Toyota Hiace</span>
+      <span>Mercedes Sprinter</span>
+      <span>Scania R-Series</span>
+      <span>MAN TGX</span>
+      <span>Mercedes Actros</span>
+      <span>Sinotruk HOWO</span>
+      <span>Tractor Heads</span>
+      <span>Flatbed Trailers</span>
+      <span>Low-bed Trailers</span>
+      <span>Fuel Tankers</span>
+      <span>Refrigerated Trailers</span>
+    </div>
+    <p style="margin-top:15px;font-size:12px;color:#687486;">
+      These are model enquiry options, not a confirmation of current stock.
+      Ask our sales team for photographs, specifications, condition and availability.
+    </p>
+  </div>
+</section>
+
+<section class="section features">
+  <div class="section-heading">
+    <span class="eyebrow">THE FAMS GROUP STANDARD</span>
+    <h2>A Better Vehicle Buying Experience</h2>
+    <p>Professional enquiries and vehicle sourcing support.</p>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature">
+      <b>01. Vehicle Options</b>
+      <p>Enquire about brand-new and fairly used vehicles across different categories.</p>
+    </div>
+    <div class="feature">
+      <b>02. Model Selection</b>
+      <p>Tell us your preferred make, model, specification and budget.</p>
+    </div>
+    <div class="feature">
+      <b>03. Sales Enquiries</b>
+      <p>Contact our team to discuss vehicle details, availability and next steps.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact-banner">
+  <h2>Looking for Your Next Vehicle?</h2>
+  <p>Speak with FAMS Auto Sales today.</p>
+  <a href="https://wa.me/2348132888576?text=Hello%20FAMS%20GROUP%2C%20I%20would%20like%20to%20make%20a%20vehicle%20sales%20enquiry.">
+    CHAT WITH OUR SALES TEAM
+  </a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="index.html" class="footer-logo">
+  <img src="assets/fams–logo.png" alt="FAMS GROUP Logo">
+</a>
+      <p>
+        Connecting People, Businesses and Opportunities Worldwide.
+        FAMS Auto Sales is a division of FAMS GROUP.
+      </p>
+      <p style="margin-top:12px;">Lagos, Nigeria</p>
+      <p>Phone: +234 813 288 8576</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="mobility.html">Car Hire</a>
+      <a href="carsales.html">Auto Sales</a>
+    </div>
+
+    <div>
+      <h4>Other Divisions</h4>
+      <a href="logistics.html">FAMS Logistics</a>
+      <a href="properties.html">FAMS Properties</a>
+      <a href="projects.html">Our Projects</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+  </div>
+
+  <div class="photo-credits">
+    Photograph credits and licences:
+    <a href="https://unsplash.com/photos/a-car-is-parked-inside-of-a-showroom-t9XRAidkBd0" target="_blank">Car showroom – Mehmet Talha Onuk / Unsplash</a> |
+    <a href="https://commons.wikimedia.org/wiki/File:Bikes_world_showroom.jpg" target="_blank">Motorcycle showroom – Rahuly5333 / CC BY-SA 4.0</a> |
+    <a href="https://commons.wikimedia.org/wiki/File:Toyota_Land_Cruiser_300.jpg" target="_blank">Land Cruiser 300</a> |
+    <a href="https://commons.wikimedia.org/wiki/File:TLCP_J250_front.jpg" target="_blank">Prado</a> |
+    <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_S-Class_W223_black.jpg" target="_blank">Mercedes S-Class</a> |
+    <a href="https://commons.wikimedia.org/wiki/File:BMW_X7_G07_white_(1).jpg" target="_blank">BMW X7</a> |
+    <a href="https://commons.wikimedia.org/wiki/File:HondaCBR1000RR-001.jpg" target="_blank">Honda CBR1000RR</a> |
+    <a href="https://commons.wikimedia.org/wiki/File:Yamaha_MT-07_2025.jpg" target="_blank">Yamaha MT-07</a> |
+    <a href="https://commons.wikimedia.org/wiki/File:Volvo_FH16_(2024).jpg" target="_blank">Volvo FH16</a>.
+    Please review each original licence and attribution requirement before commercial publication.
+  </div>
+
+  <div class="copyright">
+    © <span id="year"></span> FAMS GROUP. All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+const categoryButtons = document.querySelectorAll(".category");
+const cards = document.querySelectorAll(".vehicle-card");
+const searchInput = document.getElementById("searchInput");
+const categorySelect = document.getElementById("categorySelect");
+const conditionSelect = document.getElementById("conditionSelect");
+const noResults = document.getElementById("noResults");
+
+let activeCategory = "all";
+
+function filterVehicles() {
+  const search = searchInput.value.toLowerCase().trim();
+  const selectedCategory = categorySelect.value;
+  const category = selectedCategory !== "all"
+    ? selectedCategory
+    : activeCategory;
+
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const name = card.dataset.name.toLowerCase();
+    const cardCategory = card.dataset.category;
+
+    const matchesSearch = name.includes(search);
+    const matchesCategory =
+      category === "all" || cardCategory === category;
+
+    const show = matchesSearch && matchesCategory;
+
+    card.style.display = show ? "" : "none";
+
+    if (show) visibleCount++;
+  });
+
+  const modelOptions = document.querySelectorAll(".model-list span");
+  let matchingModels = 0;
+
+  modelOptions.forEach(model => {
+    const matches = model.textContent.toLowerCase().includes(search);
+
+    model.style.display = matches ? "" : "none";
+
+    if (matches) matchingModels++;
+  });
+
+  noResults.style.display =
+    visibleCount === 0 && matchingModels === 0 ? "block" : "none";
+}
+
+categoryButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    categoryButtons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+
+    activeCategory = button.dataset.category;
+    categorySelect.value = "all";
+    filterVehicles();
+
+    document.getElementById("catalogue").scrollIntoView({
+      behavior:"smooth"
+    });
+  });
+});
+
+searchInput.addEventListener("input", filterVehicles);
+
+categorySelect.addEventListener("change", () => {
+  categoryButtons.forEach(item => item.classList.remove("active"));
+  const matchingButton = document.querySelector(
+    '.category[data-category="' + categorySelect.value + '"]'
+  );
+  if (matchingButton) matchingButton.classList.add("active");
+  activeCategory = categorySelect.value;
+  filterVehicles();
+});
+
+// The condition selector is an enquiry preference.
+// It does not claim that a vehicle is in stock in either condition.
+conditionSelect.addEventListener("change", () => {
+  const preference = conditionSelect.value;
+
+  document.querySelectorAll(".enquire").forEach(link => {
+    if (!link.dataset.originalHref) {
+      link.dataset.originalHref = link.href;
+    }
+
+    const url = new URL(link.dataset.originalHref);
+    const originalMessage = url.searchParams.get("text") || "";
+
+    const conditionMessage = preference === "all"
+      ? "Preferred condition: Brand New or Fairly Used."
+      : "Preferred condition: " + preference + ".";
+
+    url.searchParams.set(
+      "text",
+      originalMessage + " " + conditionMessage
+    );
+
+    link.href = url.toString();
+  });
+});
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

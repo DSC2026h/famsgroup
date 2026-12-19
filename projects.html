@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects & Opportunities | FAMS GROUP</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #263238;
+      line-height: 1.7;
+      background: #fff;
+    }
+
+    :root {
+      --navy: #071d35;
+      --gold: #c9a447;
+      --light: #f5f6f8;
+      --white: #fff;
+    }
+
+    header {
+      background: var(--navy);
+      padding: 18px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo img {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-text strong {
+  color: var(--gold);
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+
+.logo-text span {
+  color: white;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 3px;
+}
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 17px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      min-height: 440px;
+      background:
+        linear-gradient(90deg, rgba(4,19,36,.92), rgba(4,19,36,.48)),
+        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      padding: 70px 8%;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 62px);
+      line-height: 1.15;
+      margin: 18px 0;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: #e1e6ec;
+      font-size: 17px;
+    }
+
+    .section {
+      padding: 75px 7%;
+    }
+
+    .section-heading {
+      max-width: 750px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: 32px;
+      margin: 10px 0;
+    }
+
+    .section-heading p {
+      color: #687581;
+    }
+
+    .gold-line {
+      width: 55px;
+      height: 3px;
+      background: var(--gold);
+      margin: 15px auto;
+    }
+
+    .intro {
+      background: var(--light);
+      text-align: center;
+    }
+
+    .intro p {
+      max-width: 850px;
+      margin: auto;
+      color: #53616e;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 26px;
+    }
+
+    .project-card {
+      background: white;
+      border: 1px solid #e8ebef;
+      box-shadow: 0 8px 25px rgba(0,0,0,.06);
+      overflow: hidden;
+      border-radius: 5px;
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-content {
+      padding: 25px;
+    }
+
+    .project-content small {
+      color: #a17c25;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .project-content h3 {
+      color: var(--navy);
+      font-size: 21px;
+      margin: 9px 0;
+    }
+
+    .project-content p {
+      color: #65717d;
+      font-size: 14px;
+    }
+
+    .opportunities {
+      background: var(--navy);
+      color: white;
+    }
+
+    .opportunities .section-heading h2 {
+      color: white;
+    }
+
+    .opportunities .section-heading p {
+      color: #d0d8e0;
+    }
+
+    .opportunity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .opportunity {
+      border: 1px solid rgba(255,255,255,.2);
+      padding: 28px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .opportunity h3 {
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .opportunity p {
+      color: #d5dce4;
+      font-size: 14px;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 75px 7%;
+      background: #f5f6f8;
+    }
+
+    .cta h2 {
+      color: var(--navy);
+      font-size: 31px;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: #64717d;
+      max-width: 650px;
+      margin: 0 auto 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 13px 27px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 3px;
+    }
+
+    .btn:hover {
+      background: #e0bd65;
+    }
+
+    footer {
+      background: #041426;
+      color: #d2d9e0;
+      text-align: center;
+      padding: 30px 15px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--gold);
+    }
+
+    @media (max-width: 650px) {
+      header {
+        justify-content: center;
+        .logo {
+  justify-content: center;
+  width: 100%;
+}
+
+.logo img {
+  width: 65px;
+  height: 65px;
+}
+
+.logo-text strong {
+  font-size: 20px;
+}
+
+.logo-text span {
+  font-size: 9px;
+}
+      }
+
+      nav {
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .hero {
+        min-height: 390px;
+        padding: 55px 7%;
+      }
+
+      .section {
+        padding: 55px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+  <img src="assets/fams–logo.png" alt="FAMS GROUP Logo">
+
+  <div class="logo-text">
+    <strong>FAMS GROUP</strong>
+    <span>Excellence in Service. Integrity in Business.</span>
+  </div>
+</div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="mobility.html">Mobility</a>
+    <a href="logistics.html">Logistics</a>
+    <a href="properties.html">Properties</a>
+    <a href="projects.html">Projects</a>
+    <a href="tracking.html">Tracking</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Our Vision. Our Direction.</div>
+    <h1>Building Opportunities. Connecting Possibilities.</h1>
+    <p>
+      Discover the areas of opportunity and development that guide
+      FAMS GROUP across mobility, logistics and real estate.
+    </p>
+  </div>
+</section>
+
+<section class="section intro">
+  <div class="section-heading">
+    <div class="eyebrow">FAMS GROUP</div>
+    <h2>Projects & Business Development</h2>
+    <div class="gold-line"></div>
+  </div>
+
+  <p>
+    FAMS GROUP is focused on developing practical business solutions
+    that connect people, businesses and opportunities. Our project
+    direction covers transportation, delivery networks and property
+    opportunities, with initial operations based in Lagos, Nigeria
+    and plans to expand across other Nigerian states as the business grows.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div class="eyebrow">Our Business Focus</div>
+    <h2>Areas of Development</h2>
+    <div class="gold-line"></div>
+    <p>
+      Explore the key areas where FAMS GROUP intends to build services,
+      partnerships and business opportunities.
+    </p>
+  </div>
+
+  <div class="project-grid">
+
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85" alt="Luxury vehicle">
+      <div class="project-content">
+        <small>FAMS Mobility</small>
+        <h3>Vehicle Hire & Fleet Development</h3>
+        <p>
+          Developing vehicle hire services for individuals, corporate
+          clients and visitors, with opportunities to grow our fleet
+          and transportation partnerships.
+        </p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=85" alt="Modern logistics warehouse">
+      <div class="project-content">
+        <small>FAMS Logistics</small>
+        <h3>Delivery & Logistics Network</h3>
+        <p>
+          Building a reliable delivery and logistics service supported
+          by dispatch riders, business partnerships and efficient
+          delivery coordination.
+        </p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Modern residential property">
+      <div class="project-content">
+        <small>FAMS Properties</small>
+        <h3>Real Estate Opportunities</h3>
+        <p>
+          Connecting clients with land, residential and commercial
+          property opportunities through property enquiries,
+          inspections and professional assistance.
+        </p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85" alt="Modern business district">
+      <div class="project-content">
+        <small>Business Expansion</small>
+        <h3>Future Expansion</h3>
+        <p>
+          Exploring opportunities to extend FAMS GROUP services into
+          additional Nigerian states through partnerships and
+          responsible business growth.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section opportunities">
+  <div class="section-heading">
+    <div class="eyebrow">Looking Ahead</div>
+    <h2>Partnership & Investment Opportunities</h2>
+    <div class="gold-line"></div>
+    <p>
+      We welcome enquiries from individuals and organisations interested
+      in exploring potential business relationships with FAMS GROUP.
+    </p>
+  </div>
+
+  <div class="opportunity-grid">
+
+    <div class="opportunity">
+      <h3>Business Partnerships</h3>
+      <p>
+        Explore opportunities to work with us in transportation,
+        logistics and property services.
+      </p>
+    </div>
+
+    <div class="opportunity">
+      <h3>Fleet Partnerships</h3>
+      <p>
+        Discuss potential vehicle supply, fleet support and
+        transportation service arrangements.
+      </p>
+    </div>
+
+    <div class="opportunity">
+      <h3>Property Opportunities</h3>
+      <p>
+        Connect with us about land, property sales, rentals and
+        potential real estate collaborations.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Have a Project or Business Proposal?</h2>
+  <p>
+    We would be pleased to hear from individuals, organisations
+    and businesses interested in discussing opportunities with
+    FAMS GROUP.
+  </p>
+  <a
+  href="https://wa.me/2348132888576?text=Hello%20FAMS%20GROUP,%20I%20would%20like%20to%20make%20a%20business%20or%20project%20enquiry."
+  class="btn"
+  target="_blank"
+  rel="noopener noreferrer">
+  Contact Our Team
+</a>
+</section>
+
+<footer>
+  <p><strong>FAMS GROUP</strong></p>
+  <p>Mobility • Logistics • Properties</p>
+  <p>Connecting People, Businesses and Opportunities Worldwide.</p>
+  <p>&copy; <span id="year"></span> FAMS GROUP. All Rights Reserved.</p>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

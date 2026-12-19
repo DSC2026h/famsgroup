@@ -1,0 +1,1613 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal | FAMS GROUP</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background:
+        linear-gradient(rgba(13, 28, 48, 0.48), rgba(13, 28, 48, 0.65)),
+        url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d")
+        center center / cover fixed;
+      color: #263445;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      margin: 40px auto;
+      padding: 30px;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 10px 35px #0005;
+    }
+
+    .login-box.admin-mode {
+      max-width: 1300px;
+      margin: 10px auto;
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .logo img {
+      width: 130px;
+      height: 65px;
+      object-fit: contain;
+    }
+
+    h1 {
+      text-align: center;
+      color: #0b2d50;
+      font-size: 25px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 8px;
+      font-weight: bold;
+      color: #173b5e;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #D4AF37;
+      border-radius: 7px;
+      font-size: 15px;
+      background: #ffffff;
+      color: #263445;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid #3b82f6;
+    }
+
+    button {
+      padding: 13px 18px;
+      margin: 10px 0;
+      background: linear-gradient(135deg, #F5D76E, #D4AF37);
+      color: #17263A;
+      border: 1px solid #B58B20;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #FFFFFF;
+      color: #17263A;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #adminLoginForm {
+      background: #263445;
+      border: 2px solid #D4AF37;
+      border-radius: 12px;
+      padding: 25px;
+      color: white;
+    }
+
+    #adminLoginForm label {
+      color: #F5D76E;
+    }
+
+    #adminLoginForm button {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    #loginMessage {
+      margin-top: 18px;
+      text-align: center;
+      line-height: 1.5;
+      color: #b42318;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 22px;
+      color: #164b7a;
+      text-decoration: none;
+    }
+
+    /* ADMIN DASHBOARD */
+
+    #adminDashboard {
+      width: 100%;
+      max-width: 1250px;
+      min-height: 90vh;
+      margin: 20px auto;
+      padding: 25px;
+      background: rgba(23, 38, 58, 0.96);
+      border: 2px solid #D4AF37;
+      border-radius: 16px;
+      color: #FFFFFF;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.4);
+    }
+
+    #adminDashboard h2,
+    #adminDashboard h3 {
+      color: #D4AF37;
+    }
+
+    #adminDashboard hr {
+      border: 1px solid #D4AF37;
+      margin: 25px 0;
+    }
+
+    /* SIDEBAR */
+
+    .admin-sidebar {
+      background: #17263A;
+      border: 2px solid #D4AF37;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 25px;
+    }
+
+    .admin-sidebar h2 {
+      margin-bottom: 5px;
+    }
+
+    .admin-sidebar p {
+      color: #FFFFFF;
+      letter-spacing: 3px;
+      font-size: 12px;
+    }
+
+    .admin-sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .admin-sidebar nav a {
+      display: block;
+      padding: 13px;
+      background: #263445;
+      color: #FFFFFF;
+      text-decoration: none;
+      border-left: 4px solid #D4AF37;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .admin-sidebar nav a:hover {
+      background: #D4AF37;
+      color: #17263A;
+    }
+
+    /* DASHBOARD SUMMARY */
+
+    .dashboard-home {
+      background: #FFFFFF;
+      color: #17263A;
+      padding: 22px;
+      border-radius: 12px;
+    }
+
+    .dashboard-home h2 {
+      color: #17263A !important;
+    }
+
+    .dashboard-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #17263A, #34465B);
+      border: 2px solid #D4AF37;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 4px 12px #0005;
+    }
+
+    .stat-card h3 {
+      color: #F5D76E !important;
+      font-size: 15px;
+    }
+
+    .stat-card p {
+      color: #FFFFFF;
+      font-size: 30px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    /* MANAGEMENT PAGES */
+
+    .admin-page {
+      background: #FFFFFF;
+      color: #263445;
+      padding: 22px;
+      margin: 20px 0;
+      border-radius: 12px;
+      border-top: 5px solid #D4AF37;
+    }
+
+    .admin-page h2,
+    .admin-page h3 {
+      color: #17263A !important;
+    }
+
+    .admin-page label {
+      color: #17263A;
+    }
+
+    .admin-page button {
+      width: 100%;
+    }
+
+    /* BOOKING CARDS */
+
+    #mobilityBookingList > div {
+      background: #263445;
+      color: white;
+      border: 1px solid #D4AF37;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 15px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    #mobilityBookingList h3 {
+      background: #D4AF37;
+      color: #17263A !important;
+      padding: 12px;
+      border-radius: 7px;
+    }
+
+    #mobilityBookingList label {
+      color: #F5D76E;
+    }
+
+    #searchMobilityBooking {
+      margin: 12px 0;
+    }
+
+    #adminLogoutButton {
+      width: 100%;
+      margin-top: 25px;
+      background: #b42318;
+      color: white;
+      border: 1px solid #8f1d14;
+    }
+
+    #adminLogoutButton:hover {
+      background: #8f1d14;
+      color: white;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+
+      .login-box.admin-mode {
+        margin: 5px auto;
+      }
+
+      #adminDashboard {
+        padding: 12px;
+        margin: 5px auto;
+      }
+
+      .admin-page {
+        padding: 14px;
+      }
+
+      .dashboard-home {
+        padding: 14px;
+      }
+
+      .dashboard-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .stat-card {
+        padding: 12px 5px;
+      }
+
+      .stat-card p {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="login-box" id="mainContainer">
+
+  <!-- LOGIN AREA -->
+
+  <div class="logo">
+    <img src="assets/fams–logo.png" alt="FAMS GROUP Logo">
+  </div>
+
+  <h1 id="loginHeading">Admin Login</h1>
+
+  <p class="subtitle" id="loginSubtitle">
+    FAMS GROUP Shipment Management
+  </p>
+
+  <form id="adminLoginForm">
+
+    <label for="email">Administrator Email</label>
+    <input
+      type="email"
+      id="email"
+      placeholder="Enter admin email"
+      required
+    >
+
+    <label for="password">Password</label>
+    <input
+      type="password"
+      id="password"
+      placeholder="Enter password"
+      required
+    >
+
+    <button type="submit" id="loginButton">
+      ADMIN LOGIN
+    </button>
+
+  </form>
+
+  <div id="loginMessage" role="status"></div>
+
+  <!-- ADMIN DASHBOARD -->
+
+  <div id="adminDashboard" style="display:none;">
+
+    <!-- SIDEBAR -->
+
+    <aside class="admin-sidebar">
+
+      <h2>FAMS GROUP</h2>
+      <p>ADMINISTRATION</p>
+
+      <nav>
+        <a href="#" data-page="mainDashboard">🏠 Main Dashboard</a>
+        <a href="#" data-page="shipmentManagement">📦 Shipment Management</a>
+        <a href="#" data-page="vehicleHireManagement">🚘 Vehicle Hire Management</a>
+        <a href="#" data-page="fleetManagement">🚚 Fleet Management</a>
+        <a href="#" data-page="serviceRequestsManagement">📋 Online Booking Management</a>
+        <a href="#" data-page="staffManagement">👥 Staff Management</a>
+        <a href="#" data-page="adminReports">📊 Business Reports</a>
+      </nav>
+
+    </aside>
+
+    <!-- MAIN DASHBOARD -->
+
+    <div id="mainDashboard" class="dashboard-home">
+
+      <h2>FAMS GROUP Admin Dashboard</h2>
+      <p>Shipment Management Centre</p>
+
+      <div class="dashboard-stats">
+
+        <div class="stat-card">
+          <h3>Total Shipments</h3>
+          <p id="totalShipments">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Vehicle Bookings</h3>
+          <p id="totalBookings">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Active Trips</h3>
+          <p id="activeTrips">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Completed Bookings</h3>
+          <p id="completedBookings">0</p>
+        </div>
+
+      </div>
+
+      <hr>
+
+      <p>Welcome to the FAMS GROUP administration portal.</p>
+
+    </div>
+
+    <!-- SHIPMENT MANAGEMENT -->
+
+    <div id="shipmentManagement" class="admin-page" style="display:none;">
+
+      <h2>FAMS GROUP Shipment Management</h2>
+      <p>Create, monitor and manage customer shipments.</p>
+
+      <h3>Create New Shipment</h3>
+
+      <label for="customerName">Customer Name</label>
+      <input type="text" id="customerName" placeholder="Enter customer name">
+
+      <label for="customerPhone">Customer Phone</label>
+      <input type="tel" id="customerPhone" placeholder="Enter customer phone">
+
+      <label for="shipmentService">Service</label>
+      <select id="shipmentService">
+        <option value="logistics">FAMS Logistics</option>
+        <option value="mobility">FAMS Mobility</option>
+        <option value="properties">FAMS Properties</option>
+      </select>
+
+      <label for="pickupLocation">Pickup Location</label>
+      <input type="text" id="pickupLocation" placeholder="Pickup location">
+
+      <label for="deliveryLocation">Delivery Location</label>
+      <input type="text" id="deliveryLocation" placeholder="Delivery location">
+
+      <label for="estimatedDelivery">Estimated Delivery</label>
+      <input type="text" id="estimatedDelivery" placeholder="e.g. 3 days">
+
+      <button type="button" id="createShipmentButton">
+        CREATE SHIPMENT
+      </button>
+
+      <p id="shipmentMessage" role="status"></p>
+
+      <hr>
+
+      <h3>Manage Shipments</h3>
+      <div id="shipmentList">
+        Your shipment records will appear here.
+      </div>
+
+    </div>
+
+    <!-- VEHICLE HIRE MANAGEMENT -->
+
+    <div id="vehicleHireManagement" class="admin-page" style="display:none;">
+
+      <h2>FAMS GROUP Vehicle Hire Management</h2>
+      <p>Manage vehicle hire bookings, drivers and customer journeys.</p>
+
+      <h3>FAMS Mobility Booking Management</h3>
+      <p>Create and manage vehicle bookings.</p>
+
+      <label for="mobilityCustomerName">Customer Name</label>
+      <input type="text" id="mobilityCustomerName" placeholder="Customer full name">
+
+      <label for="mobilityCustomerPhone">Customer Phone</label>
+      <input type="tel" id="mobilityCustomerPhone" placeholder="Customer phone number">
+
+      <label for="mobilityVehicle">Vehicle</label>
+      <input type="text" id="mobilityVehicle" placeholder="e.g. Toyota Camry 2022">
+
+      <label for="mobilityPickup">Pickup Location</label>
+      <input type="text" id="mobilityPickup" placeholder="Pickup location">
+
+      <label for="mobilityDestination">Destination</label>
+      <input type="text" id="mobilityDestination" placeholder="Destination">
+
+      <label for="mobilityPickupDate">Pickup Date</label>
+      <input type="date" id="mobilityPickupDate">
+
+      <label for="mobilityDriver">Driver Name</label>
+      <input type="text" id="mobilityDriver" placeholder="Driver name (optional)">
+
+      <button type="button" id="createMobilityBooking">
+        CREATE VEHICLE BOOKING
+      </button>
+
+      <p id="mobilityBookingMessage" role="status"></p>
+
+      <hr>
+
+      <h3>Manage Vehicle Bookings</h3>
+
+      <input
+        type="text"
+        id="searchMobilityBooking"
+        placeholder="Search by booking reference..."
+      >
+
+      <div id="mobilityBookingList">
+        Vehicle bookings will appear here after login.
+      </div>
+
+    </div>
+    <!-- ONLINE BOOKING MANAGEMENT -->
+<div id="serviceRequestsManagement" class="admin-page" style="display:none;">
+
+  <h2>FAMS GROUP Online Booking Management</h2>
+
+  <p>View and manage customer bookings and service enquiries submitted through the website.</p>
+
+  <div class="dashboard-stats">
+    <div class="stat-card">
+      <h3>Total Requests</h3>
+      <p id="totalServiceRequests">0</p>
+    </div>
+    <div class="stat-card">
+      <h3>New Requests</h3>
+      <p id="newServiceRequests">0</p>
+    </div>
+    <div class="stat-card">
+      <h3>Confirmed Requests</h3>
+      <p id="confirmedServiceRequests">0</p>
+    </div>
+  </div>
+
+  <h3>Customer Booking Requests</h3>
+
+  <input
+    type="text"
+    id="serviceRequestSearch"
+    placeholder="Search by customer name, phone or reference number..."
+  >
+  <select id="serviceRequestCategory">
+    <option value="all">All Service Requests</option>
+    <option value="properties">FAMS Properties</option>
+    <option value="other">Other Services</option>
+  </select>
+  <div id="serviceRequestsList">
+    Loading customer requests...
+  </div>
+
+</div>
+<!-- STAFF MANAGEMENT -->  <div id="staffManagement" class="admin-page" style="display:none;">    <h2>FAMS GROUP Staff Management</h2>    <p>Register, manage and monitor FAMS GROUP employees.</p>    <div class="dashboard-stats">  <div class="stat-card">  
+  <h3>Total Staff</h3>  
+  <p id="totalStaff">0</p>  
+</div>  
+
+<div class="stat-card">  
+  <h3>Active Staff</h3>  
+  <p id="activeStaff">0</p>  
+</div>  
+
+<div class="stat-card">  
+  <h3>On Leave</h3>  
+  <p id="staffOnLeave">0</p>  
+</div>
+
+  </div>  
+<h3>Register New Staff</h3>  <form id="staffForm">    <input type="text" id="staffName" placeholder="Full Name" required>    <input type="email" id="staffEmail" placeholder="Email Address">    <input type="tel" id="staffPhone" placeholder="Phone Number" required>    <select id="staffDepartment" required>  
+    <option value="">Select Department</option>  
+    <option value="Management">Management</option>  
+    <option value="FAMS Mobility">FAMS Mobility</option>  
+    <option value="FAMS Auto Sales">FAMS Auto Sales</option>  
+    <option value="FAMS Logistics">FAMS Logistics</option>  
+    <option value="FAMS Properties">FAMS Properties</option>  
+    <option value="Interior Design">Interior Design</option>  
+    <option value="Finance">Finance</option>  
+    <option value="Administration">Administration</option>  
+    <option value="Customer Service">Customer Service</option>  
+  </select>    <input type="text" id="staffPosition" placeholder="Job Position" required>    <input type="date" id="staffStartDate" required>  <button type="submit">REGISTER STAFF</button>
+
+</form>  
+  <h3>Staff Records</h3>  <input
+type="text"
+id="staffSearch"
+placeholder="Search by staff name, employee ID or department..."
+
+> 
+
+  <div id="staffList">  
+    Loading staff records...  
+  </div>  </div>
+
+    <!-- FLEET MANAGEMENT -->
+
+    <div id="fleetManagement" class="admin-page" style="display:none;">
+
+      <h2>FAMS GROUP Fleet Management</h2>
+      <p>Manage company vehicles and fleet availability.</p>
+
+      <h3>Vehicle Fleet</h3>
+
+      <div id="fleetList">
+        No fleet vehicles have been added yet.
+      </div>
+
+      <p>Fleet registration and vehicle management will be added here.</p>
+
+    </div>
+
+    <!-- BUSINESS REPORTS -->
+
+    <div id="adminReports" class="admin-page" style="display:none;">
+
+      <h2>FAMS GROUP Business Reports</h2>
+      <p>Monitor company performance and operations.</p>
+
+      <div id="businessReports">
+        <p>Shipment and vehicle hire reports will appear here.</p>
+      </div>
+
+    </div>
+
+    <button type="button" id="adminLogoutButton">
+      LOG OUT
+    </button>
+
+  </div>
+
+  <a href="index.html" class="back-link" id="websiteBackLink">
+    Back to FAMS GROUP Website
+  </a>
+
+</div>
+
+<!-- FIREBASE SDK -->
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+"use strict";
+
+/* FIREBASE CONFIGURATION */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB2AUt3X06hWho2xsU9VhHU2gK30g9mc7I",
+  authDomain: "famsgroup-a5a56.firebaseapp.com",
+  projectId: "famsgroup-a5a56",
+  storageBucket: "famsgroup-a5a56.firebasestorage.app",
+  messagingSenderId: "996990552432",
+  appId: "1:996990552432:web:973fa3f713cba20bc5e7b5",
+  measurementId: "G-LNHVT550BT"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const ADMIN_UID = "xNGfeLXUeDSSMVB4nu4bDzZGbS93";
+
+const mainContainer = document.getElementById("mainContainer");
+const adminDashboard = document.getElementById("adminDashboard");
+const adminLoginForm = document.getElementById("adminLoginForm");
+const loginMessage = document.getElementById("loginMessage");
+const loginButton = document.getElementById("loginButton");
+
+const mobilityBookingList = document.getElementById("mobilityBookingList");
+const searchMobilityBooking = document.getElementById("searchMobilityBooking");
+
+let allMobilityBookings = [];
+
+/* FAMS GROUP ONLINE BOOKING MANAGEMENT */
+
+let allServiceRequests = [];
+
+async function loadServiceRequests() {
+  const list = document.getElementById("serviceRequestsList");
+
+  list.textContent = "Loading customer requests...";
+
+  try {
+    const snapshot = await db.collection("serviceRequests")
+      .orderBy("createdAt", "desc")
+      .get();
+
+    allServiceRequests = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    const newCount = allServiceRequests.filter(
+      item => item.status === "New Request"
+    ).length;
+
+    const confirmedCount = allServiceRequests.filter(
+      item => item.status === "Confirmed"
+    ).length;
+
+    document.getElementById("totalServiceRequests").textContent =
+      allServiceRequests.length;
+
+    document.getElementById("newServiceRequests").textContent =
+      newCount;
+
+    document.getElementById("confirmedServiceRequests").textContent =
+      confirmedCount;
+
+    displayServiceRequests(allServiceRequests);
+
+  } catch (error) {
+    console.error("Service requests error:", error);
+    list.textContent = "Unable to load booking requests.";
+  }
+}
+
+
+function displayServiceRequests(requests) {
+  const list = document.getElementById("serviceRequestsList");
+
+  list.innerHTML = "";
+
+  if (requests.length === 0) {
+    list.textContent = "No customer booking requests found.";
+    return;
+  }
+
+  requests.forEach(request => {
+    const card = document.createElement("div");
+
+    card.style.cssText =
+      "background:#f5f6f8;padding:18px;margin:15px 0;border-radius:10px;border-left:4px solid #c9a34a;";
+
+    const details = [
+      ["Reference", request.id],
+      ["Customer", request.customerName],
+      ["Phone", request.customerPhone],
+      ["Email", request.customerEmail || "Not provided"],
+      ["Service", request.serviceType],
+      ["Date", request.requestDate || "Not specified"],
+      ["Location", request.requestLocation || "Not specified"],
+      ["Details", request.requestDetails]
+    ];
+
+    details.forEach(([label, value]) => {
+      const paragraph = document.createElement("p");
+      const strong = document.createElement("strong");
+
+      strong.textContent = label + ": ";
+      paragraph.appendChild(strong);
+      paragraph.appendChild(
+        document.createTextNode(String(value))
+      );
+
+      card.appendChild(paragraph);
+    });
+
+    // BOOKING STATUS
+    const statusLabel = document.createElement("label");
+    statusLabel.textContent = "Booking Status: ";
+    statusLabel.style.fontWeight = "bold";
+
+    const statusSelect = document.createElement("select");
+
+    const statuses = [
+      "New Request",
+      "Under Review",
+      "Confirmed",
+      "Rejected",
+      "Completed"
+    ];
+
+    statuses.forEach(status => {
+      const option = document.createElement("option");
+      option.value = status;
+      option.textContent = status;
+
+      if ((request.status || "New Request") === status) {
+        option.selected = true;
+      }
+
+      statusSelect.appendChild(option);
+    });
+
+    statusSelect.style.cssText =
+      "padding:10px;margin:10px 0;width:100%;";
+
+    statusLabel.appendChild(statusSelect);
+    card.appendChild(statusLabel);
+
+    // SAVE STATUS BUTTON
+    const saveButton = document.createElement("button");
+
+    saveButton.textContent = "UPDATE BOOKING STATUS";
+
+    saveButton.style.cssText =
+      "background:#075e54;color:white;padding:12px 18px;border:none;border-radius:6px;cursor:pointer;margin-top:10px;";
+
+    saveButton.addEventListener("click", async function() {
+      const newStatus = statusSelect.value;
+
+      saveButton.disabled = true;
+      saveButton.textContent = "UPDATING...";
+
+      try {
+        await db.collection("serviceRequests")
+          .doc(request.id)
+          .update({
+            status: newStatus,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+
+        alert("Booking status updated successfully!");
+
+        await loadServiceRequests();
+
+      } catch (error) {
+        console.error("Status update error:", error);
+        alert("Unable to update booking status. Please try again.");
+      } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "UPDATE BOOKING STATUS";
+      }
+    });
+
+    card.appendChild(saveButton);
+    list.appendChild(card);
+  });
+}
+
+
+/* SEARCH AND FILTER CUSTOMER BOOKING REQUESTS */
+
+function applyServiceRequestFilters() {
+  const term = document.getElementById("serviceRequestSearch")
+    .value.toLowerCase().trim();
+
+  const category = document.getElementById("serviceRequestCategory").value;
+
+  const filtered = allServiceRequests.filter(request => {
+    const matchesSearch = [
+      request.id,
+      request.customerName,
+      request.customerPhone,
+      request.serviceType
+    ].some(value =>
+      String(value || "").toLowerCase().includes(term)
+    );
+
+    const isProperty = String(request.serviceType || "")
+      .startsWith("FAMS Properties");
+
+    const matchesCategory =
+      category === "all" ||
+      (category === "properties" && isProperty) ||
+      (category === "other" && !isProperty);
+
+    return matchesSearch && matchesCategory;
+  });
+
+  displayServiceRequests(filtered);
+}
+
+document.getElementById("serviceRequestSearch")
+  .addEventListener("input", applyServiceRequestFilters);
+
+document.getElementById("serviceRequestCategory")
+  .addEventListener("change", applyServiceRequestFilters);
+
+/* FAMS GROUP STAFF REGISTRATION */
+
+document.getElementById("staffForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const form = this;
+  const button = form.querySelector('button[type="submit"]');
+
+  const staffData = {
+    fullName: document.getElementById("staffName").value.trim(),
+    email: document.getElementById("staffEmail").value.trim(),
+    phone: document.getElementById("staffPhone").value.trim(),
+    department: document.getElementById("staffDepartment").value,
+    position: document.getElementById("staffPosition").value.trim(),
+    startDate: document.getElementById("staffStartDate").value,
+    status: "Active",
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  button.disabled = true;
+  button.textContent = "REGISTERING...";
+
+  try {
+    const staffRef = db.collection("staff").doc();
+
+    staffData.employeeId = "FAMS-" + staffRef.id.substring(0, 6).toUpperCase();
+
+    await staffRef.set(staffData);
+
+    alert(
+      "Staff registered successfully!\n\nEmployee ID: " +
+      staffData.employeeId
+    );
+
+    form.reset();
+
+    loadStaff();
+
+  } catch (error) {
+    console.error("Staff registration error:", error);
+    alert("Unable to register staff. Please try again.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "REGISTER STAFF";
+  }
+});
+
+
+/* FAMS GROUP LOAD STAFF RECORDS */
+
+let allStaff = [];
+
+async function loadStaff() {
+  const list = document.getElementById("staffList");
+
+  list.textContent = "Loading staff records...";
+
+  try {
+    const snapshot = await db.collection("staff")
+      .orderBy("createdAt", "desc")
+      .get();
+
+    allStaff = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    document.getElementById("totalStaff").textContent =
+      allStaff.length;
+
+    document.getElementById("activeStaff").textContent =
+      allStaff.filter(staff => staff.status === "Active").length;
+
+    document.getElementById("staffOnLeave").textContent =
+      allStaff.filter(staff => staff.status === "On Leave").length;
+      
+document.getElementById("resignedStaff").textContent =
+  allStaff.filter(staff => staff.status === "Resigned").length;
+
+    displayStaff(allStaff);
+
+  } catch (error) {
+    console.error("Staff loading error:", error);
+    list.textContent = "Unable to load staff records.";
+  }
+}
+
+function displayStaff(staffMembers) {
+  const list = document.getElementById("staffList");
+
+  list.innerHTML = "";
+
+  if (staffMembers.length === 0) {
+    list.textContent = "No staff records found.";
+    return;
+  }
+
+  staffMembers.forEach(staff => {
+    const card = document.createElement("div");
+    card.className = "stat-card";
+
+    const name = document.createElement("h3");
+    name.textContent = staff.fullName;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Employee ID: " + staff.employeeId +
+      " | Department: " + staff.department +
+      " | Position: " + staff.position +
+      " | Phone: " + staff.phone +
+      " | Status: " + staff.status;
+
+    card.append(name, details);
+    list.appendChild(card);
+  });
+}
+
+/* SEARCH FAMS GROUP STAFF */
+
+document.getElementById("staffSearch")
+  .addEventListener("input", function() {
+
+    const term = this.value.toLowerCase().trim();
+
+    const filtered = allStaff.filter(staff =>
+      [
+        staff.fullName,
+        staff.employeeId,
+        staff.department,
+        staff.position,
+        staff.phone
+      ].some(value =>
+        String(value || "").toLowerCase().includes(term)
+      )
+    );
+
+    displayStaff(filtered);
+  });
+
+/* DASHBOARD NAVIGATION */
+
+function showAdminPage(pageId) {
+
+  const pages = [
+    "mainDashboard",
+    "shipmentManagement",
+    "vehicleHireManagement",
+    "serviceRequestsManagement",
+    "fleetManagement",
+    "staffManagement",
+    "adminReports"
+  ];
+
+  pages.forEach(id => {
+    const page = document.getElementById(id);
+
+    if (page) {
+      page.style.display = "none";
+    }
+  });
+
+  const selectedPage = document.getElementById(pageId);
+
+  if (selectedPage) {
+    selectedPage.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (pageId === "serviceRequestsManagement") {
+      loadServiceRequests();
+    }
+
+    if (pageId === "staffManagement") {
+      loadStaff();
+    }
+  }
+}
+
+/* SIDEBAR NAVIGATION EVENTS */
+
+document.querySelectorAll(".admin-sidebar nav a").forEach(link => {
+
+  link.addEventListener("click", function(event) {
+    event.preventDefault();
+    showAdminPage(this.dataset.page);
+  });
+
+});
+
+/* ADMIN LOGIN */
+
+adminLoginForm.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  loginButton.disabled = true;
+  loginMessage.style.display = "block";
+  loginMessage.textContent = "Verifying administrator...";
+
+  try {
+
+    const credential = await auth.signInWithEmailAndPassword(email, password);
+
+    if (credential.user.uid !== ADMIN_UID) {
+      await auth.signOut();
+      throw new Error("This account is not authorised to access the admin portal.");
+    }
+
+    adminLoginForm.style.display = "none";
+    loginMessage.style.display = "none";
+
+    document.getElementById("loginHeading").style.display = "none";
+    document.getElementById("loginSubtitle").style.display = "none";
+    document.querySelector(".logo").style.display = "none";
+
+    mainContainer.classList.add("admin-mode");
+    adminDashboard.style.display = "block";
+
+    document.getElementById("websiteBackLink").style.display = "none";
+
+    showAdminPage("mainDashboard");
+
+    await loadDashboardStatistics();
+    await loadMobilityBookings();
+
+  } catch (error) {
+
+    console.error("ADMIN LOGIN ERROR:", error);
+
+    loginMessage.style.display = "block";
+
+    if (error.code === "auth/invalid-credential") {
+      loginMessage.textContent = "Incorrect email or password.";
+    } else if (error.code === "auth/too-many-requests") {
+      loginMessage.textContent = "Too many login attempts. Please try again later.";
+    } else {
+      loginMessage.textContent = error.message || "Login failed. Please try again.";
+    }
+
+  } finally {
+    loginButton.disabled = false;
+  }
+
+});
+
+/* ADMIN LOGOUT */
+
+document.getElementById("adminLogoutButton").addEventListener("click", async function() {
+
+  const button = this;
+  button.disabled = true;
+
+  try {
+
+    await auth.signOut();
+
+    adminDashboard.style.display = "none";
+
+    mainContainer.classList.remove("admin-mode");
+
+    adminLoginForm.style.display = "block";
+    loginMessage.style.display = "block";
+    loginMessage.textContent = "You have been logged out.";
+
+    document.getElementById("loginHeading").style.display = "block";
+    document.getElementById("loginSubtitle").style.display = "block";
+    document.querySelector(".logo").style.display = "block";
+
+    document.getElementById("websiteBackLink").style.display = "block";
+
+    document.getElementById("email").value = "";
+    document.getElementById("password").value = "";
+
+    showAdminPage("mainDashboard");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+  } catch (error) {
+
+    console.error("LOGOUT ERROR:", error);
+    alert("Unable to log out. Please try again.");
+
+  } finally {
+    button.disabled = false;
+  }
+
+});
+
+/* CREATE SHIPMENT */
+
+document.getElementById("createShipmentButton").addEventListener("click", async function() {
+
+  const message = document.getElementById("shipmentMessage");
+  const button = this;
+
+  const customerName = document.getElementById("customerName").value.trim();
+  const customerPhone = document.getElementById("customerPhone").value.trim();
+  const service = document.getElementById("shipmentService").value;
+  const pickupLocation = document.getElementById("pickupLocation").value.trim();
+  const deliveryLocation = document.getElementById("deliveryLocation").value.trim();
+  const estimatedDelivery = document.getElementById("estimatedDelivery").value.trim();
+
+  if (!customerName || !customerPhone || !pickupLocation || !deliveryLocation || !estimatedDelivery) {
+    message.textContent = "Please complete all shipment details.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Creating shipment...";
+
+  try {
+
+    let trackingNumber;
+    let shipmentRef;
+    let attempts = 0;
+
+    do {
+
+      trackingNumber = "FAMS" + Math.floor(100000 + Math.random() * 900000);
+      shipmentRef = db.collection("shipments").doc(trackingNumber);
+      attempts++;
+
+      if (attempts > 10) {
+        throw new Error("Could not generate a unique tracking number. Please try again.");
+      }
+
+    } while ((await shipmentRef.get()).exists);
+
+    const today = new Date().toISOString().slice(0, 10);
+
+    await db.runTransaction(async transaction => {
+
+      transaction.set(shipmentRef, {
+        trackingNumber: trackingNumber,
+        service: service,
+        status: "Order Received",
+        pickupLocation: pickupLocation,
+        deliveryLocation: deliveryLocation,
+        estimatedDelivery: estimatedDelivery,
+        lastUpdated: today
+      });
+
+      transaction.set(db.collection("shipmentPrivate").doc(trackingNumber), {
+        customerName: customerName,
+        customerPhone: customerPhone,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+    });
+
+    message.textContent =
+      "Shipment created successfully! Tracking Number: " + trackingNumber;
+
+    document.getElementById("customerName").value = "";
+    document.getElementById("customerPhone").value = "";
+    document.getElementById("pickupLocation").value = "";
+    document.getElementById("deliveryLocation").value = "";
+    document.getElementById("estimatedDelivery").value = "";
+
+    await loadDashboardStatistics();
+
+  } catch (error) {
+
+    console.error("SHIPMENT CREATION ERROR:", error);
+    message.textContent = "Could not create shipment: " + error.message;
+
+  } finally {
+    button.disabled = false;
+  }
+
+});
+
+/* CREATE VEHICLE BOOKING */
+
+document.getElementById("createMobilityBooking").addEventListener("click", async function() {
+
+  const message = document.getElementById("mobilityBookingMessage");
+  const button = this;
+
+  const customerName = document.getElementById("mobilityCustomerName").value.trim();
+  const customerPhone = document.getElementById("mobilityCustomerPhone").value.trim();
+  const vehicle = document.getElementById("mobilityVehicle").value.trim();
+  const pickupLocation = document.getElementById("mobilityPickup").value.trim();
+  const destination = document.getElementById("mobilityDestination").value.trim();
+  const pickupDate = document.getElementById("mobilityPickupDate").value;
+  const driverName = document.getElementById("mobilityDriver").value.trim();
+
+  if (!customerName || !customerPhone || !vehicle || !pickupLocation || !destination || !pickupDate) {
+    message.textContent = "Please complete all required booking details.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Creating vehicle booking...";
+
+  try {
+
+    let bookingReference;
+    let bookingRef;
+    let attempts = 0;
+
+    do {
+
+      bookingReference = "MOB" + Math.floor(100000 + Math.random() * 900000);
+      bookingRef = db.collection("mobilityBookings").doc(bookingReference);
+      attempts++;
+
+      if (attempts > 10) {
+        throw new Error("Could not generate a unique booking reference.");
+      }
+
+    } while ((await bookingRef.get()).exists);
+
+    await db.runTransaction(async transaction => {
+
+      transaction.set(bookingRef, {
+        bookingReference: bookingReference,
+        vehicle: vehicle,
+        pickupLocation: pickupLocation,
+        destination: destination,
+        pickupDate: pickupDate,
+        driverName: driverName || "Not yet assigned",
+        status: "Booking Received",
+        lastUpdated: new Date().toISOString().slice(0, 10)
+      });
+
+      transaction.set(db.collection("mobilityBookingPrivate").doc(bookingReference), {
+        customerName: customerName,
+        customerPhone: customerPhone,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+    });
+
+    message.textContent =
+      "Booking created successfully! Reference: " + bookingReference;
+
+    document.getElementById("mobilityCustomerName").value = "";
+    document.getElementById("mobilityCustomerPhone").value = "";
+    document.getElementById("mobilityVehicle").value = "";
+    document.getElementById("mobilityPickup").value = "";
+    document.getElementById("mobilityDestination").value = "";
+    document.getElementById("mobilityPickupDate").value = "";
+    document.getElementById("mobilityDriver").value = "";
+
+    await loadDashboardStatistics();
+    await loadMobilityBookings();
+
+  } catch (error) {
+
+    console.error("VEHICLE BOOKING ERROR:", error);
+    message.textContent = "Unable to create booking: " + error.message;
+
+  } finally {
+    button.disabled = false;
+  }
+
+});
+
+/* DASHBOARD STATISTICS */
+
+async function loadDashboardStatistics() {
+
+  try {
+
+    const shipmentSnapshot = await db.collection("shipments").get();
+    const bookingSnapshot = await db.collection("mobilityBookings").get();
+
+    const bookings = bookingSnapshot.docs.map(doc => doc.data());
+
+    const activeCount = bookings.filter(booking =>
+      ["Vehicle Dispatched", "Trip in Progress"].includes(booking.status)
+    ).length;
+
+    const completedCount = bookings.filter(booking =>
+      booking.status === "Completed"
+    ).length;
+
+    document.getElementById("totalShipments").textContent =
+      shipmentSnapshot.size;
+
+    document.getElementById("totalBookings").textContent =
+      bookingSnapshot.size;
+
+    document.getElementById("activeTrips").textContent =
+      activeCount;
+
+    document.getElementById("completedBookings").textContent =
+      completedCount;
+
+  } catch (error) {
+
+    console.error("DASHBOARD STATISTICS ERROR:", error);
+
+  }
+
+}
+
+/* LOAD VEHICLE BOOKINGS */
+
+async function loadMobilityBookings() {
+
+  mobilityBookingList.textContent = "Loading bookings...";
+
+  try {
+
+    const snapshot = await db.collection("mobilityBookings")
+      .orderBy("lastUpdated", "desc")
+      .get();
+
+    allMobilityBookings = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    displayMobilityBookings(allMobilityBookings);
+
+  } catch (error) {
+
+    console.error("LOAD BOOKINGS ERROR:", error);
+    mobilityBookingList.textContent =
+      "Unable to load bookings: " + error.message;
+
+  }
+
+}
+
+/* DISPLAY AND UPDATE VEHICLE BOOKINGS */
+
+function displayMobilityBookings(bookings) {
+
+  mobilityBookingList.innerHTML = "";
+
+  if (bookings.length === 0) {
+    mobilityBookingList.textContent = "No vehicle bookings found.";
+    return;
+  }
+
+  bookings.forEach(booking => {
+
+    const card = document.createElement("div");
+
+    const heading = document.createElement("h3");
+    heading.textContent = booking.bookingReference || booking.id;
+
+    const details = document.createElement("p");
+
+    details.textContent =
+      "Vehicle: " + (booking.vehicle || "Pending") +
+      " | Pickup: " + (booking.pickupLocation || "Pending") +
+      " | Destination: " + (booking.destination || "Pending") +
+      " | Date: " + (booking.pickupDate || "Pending");
+
+    const driverLabel = document.createElement("label");
+    driverLabel.textContent = "Driver Name";
+
+    const driverInput = document.createElement("input");
+    driverInput.type = "text";
+    driverInput.value =
+      booking.driverName === "Not yet assigned"
+        ? ""
+        : (booking.driverName || "");
+    driverInput.placeholder = "Enter driver name";
+
+    const vehicleLabel = document.createElement("label");
+    vehicleLabel.textContent = "Vehicle";
+
+    const vehicleInput = document.createElement("input");
+    vehicleInput.type = "text";
+    vehicleInput.value = booking.vehicle || "";
+
+    const pickupLabel = document.createElement("label");
+    pickupLabel.textContent = "Pickup Location";
+
+    const pickupInput = document.createElement("input");
+    pickupInput.type = "text";
+    pickupInput.value = booking.pickupLocation || "";
+
+    const destinationLabel = document.createElement("label");
+    destinationLabel.textContent = "Destination";
+
+    const destinationInput = document.createElement("input");
+    destinationInput.type = "text";
+    destinationInput.value = booking.destination || "";
+
+    const statusLabel = document.createElement("label");
+    statusLabel.textContent = "Booking Status";
+
+    const statusSelect = document.createElement("select");
+
+    [
+      "Booking Received",
+      "Confirmed",
+      "Driver Assigned",
+      "Vehicle Dispatched",
+      "Trip in Progress",
+      "Completed",
+      "Cancelled"
+    ].forEach(status => {
+
+      const option = document.createElement("option");
+      option.value = status;
+      option.textContent = status;
+
+      statusSelect.appendChild(option);
+
+    });
+
+    statusSelect.value = booking.status || "Booking Received";
+
+    const saveButton = document.createElement("button");
+    saveButton.type = "button";
+    saveButton.textContent = "SAVE BOOKING UPDATES";
+
+    const message = document.createElement("p");
+
+    saveButton.addEventListener("click", async function() {
+
+      saveButton.disabled = true;
+      message.textContent = "Saving updates...";
+
+      try {
+
+        await db.collection("mobilityBookings").doc(booking.id).update({
+
+          driverName: driverInput.value.trim() || "Not yet assigned",
+          vehicle: vehicleInput.value.trim(),
+          pickupLocation: pickupInput.value.trim(),
+          destination: destinationInput.value.trim(),
+          status: statusSelect.value,
+          lastUpdated: new Date().toISOString().slice(0, 10)
+
+        });
+
+        message.textContent = "Booking updated successfully.";
+
+        await loadDashboardStatistics();
+        await loadMobilityBookings();
+
+      } catch (error) {
+
+        console.error("BOOKING UPDATE ERROR:", error);
+        message.textContent = "Unable to save booking updates: " + error.message;
+
+      } finally {
+        saveButton.disabled = false;
+      }
+
+    });
+
+    card.append(
+      heading,
+      details,
+      driverLabel,
+      driverInput,
+      vehicleLabel,
+      vehicleInput,
+      pickupLabel,
+      pickupInput,
+      destinationLabel,
+      destinationInput,
+      statusLabel,
+      statusSelect,
+      saveButton,
+      message
+    );
+
+    mobilityBookingList.appendChild(card);
+
+  });
+
+}
+
+/* SEARCH VEHICLE BOOKINGS */
+
+searchMobilityBooking.addEventListener("input", function() {
+
+  const search = this.value.trim().toUpperCase();
+
+  const filtered = allMobilityBookings.filter(booking => {
+
+    const reference = (booking.bookingReference || booking.id).toUpperCase();
+
+    return reference.includes(search);
+
+  });
+
+  displayMobilityBookings(filtered);
+
+});
+
+</script>
+
+</body>
+</html>

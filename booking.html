@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Online Booking | FAMS GROUP</title>
+
+  <meta name="description" content="Book professional mobility, logistics, property, vehicle sales and interior design services with FAMS GROUP.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #101d35;
+      --navy-light: #1b2d4b;
+      --gold: #c9a34a;
+      --white: #ffffff;
+      --light: #f5f6f8;
+      --muted: #687386;
+      --border: #e2e6ec;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: var(--navy);
+      background: var(--light);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: white;
+      padding: 10px 6%;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    header {
+      background: white;
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 65px;
+      height: 65px;
+      object-fit: contain;
+    }
+
+    .brand h2 {
+      font-size: 23px;
+      letter-spacing: 1px;
+      color: var(--navy);
+    }
+
+    .brand p {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      background:
+        linear-gradient(rgba(16,29,53,.91), rgba(16,29,53,.88)),
+        url("https://images.unsplash.com/photo-1497366754035-f200968a6e72")
+        center/cover;
+      color: white;
+      text-align: center;
+      padding: 75px 20px;
+    }
+
+    .hero .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      margin: 15px 0;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      color: #e0e5ed;
+      font-size: 16px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 50px auto;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-heading span {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 2px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      font-size: 29px;
+      margin: 8px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+      margin-bottom: 45px;
+    }
+
+    .service-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 15px;
+      text-align: center;
+      transition: .25s;
+    }
+
+    .service-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px #101d3514;
+    }
+
+    .service-card .icon {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .service-card h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .booking-panel {
+      background: white;
+      border-radius: 15px;
+      padding: 35px;
+      box-shadow: 0 8px 30px #101d3510;
+      border-top: 5px solid var(--gold);
+    }
+
+    .booking-panel h2 {
+      font-size: 25px;
+      margin-bottom: 6px;
+    }
+
+    .booking-panel .intro {
+      color: var(--muted);
+      margin-bottom: 25px;
+      font-size: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      background: white;
+      color: var(--navy);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px #c9a34a20;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .notice {
+      background: #f9f5eb;
+      border-left: 4px solid var(--gold);
+      padding: 14px;
+      margin: 25px 0;
+      font-size: 13px;
+      color: var(--navy);
+    }
+
+    .submit-btn {
+      background: var(--navy);
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 7px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      width: 100%;
+      transition: .25s;
+    }
+
+    .submit-btn:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .footer {
+      background: var(--navy);
+      color: white;
+      padding: 45px 6% 20px;
+      margin-top: 60px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .footer h3 {
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .footer p, .footer a {
+      font-size: 13px;
+      color: #d8deea;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .copyright {
+      border-top: 1px solid #ffffff25;
+      padding-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: #c7cfdb;
+    }
+
+    @media(max-width: 650px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-panel {
+        padding: 22px 16px;
+      }
+
+      .topbar {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar"></div>
+    
+  <header>
+    <a href="index.html" class="brand">
+      <img src="assets/fams–logo.png" alt="FAMS GROUP Logo">
+      <div>
+        <h2>FAMS GROUP</h2>
+        <p>Excellence in Service. Integrity in Business.</p>
+      </div>
+    </a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="mobility.html">Mobility</a>
+      <a href="logistics.html">Logistics</a>
+      <a href="carsales.html">Auto Sales</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">FAMS GROUP Customer Services</div>
+    <h1>Online Booking & Service Requests</h1>
+    <p>
+      Access our professional services through one convenient platform.
+      Submit your booking or enquiry and our team will contact you.
+    </p>
+  </section>
+
+  <main class="container">
+
+    <div class="section-heading">
+      <span>Our Services</span>
+      <h2>Choose Your Service</h2>
+      <p>Explore the service divisions of FAMS GROUP.</p>
+    </div>
+
+    <div class="services">
+
+      <div class="service-card">
+        <div class="icon">🚘</div>
+        <h3>FAMS Mobility</h3>
+        <p>Vehicle hire, chauffeur services and airport transfers.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">📦</div>
+        <h3>FAMS Logistics</h3>
+        <p>Courier, dispatch and delivery service requests.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🏡</div>
+        <h3>FAMS Properties</h3>
+        <p>Property sales, rentals and enquiries.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🚗</div>
+        <h3>FAMS Auto Sales</h3>
+        <p>Cars, SUVs and commercial vehicle enquiries.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🛋️</div>
+        <h3>Interior Design</h3>
+        <p>Interior design and home furnishing consultations.</p>
+      </div>
+
+    </div>
+
+    <section class="booking-panel">
+
+      <h2>Submit a Booking or Enquiry</h2>
+      <p class="intro">
+        Complete the form below. Our team will review your request
+        and contact you with the next steps.
+      </p>
+
+      <form id="bookingForm">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="customerName">Full Name *</label>
+            <input type="text" id="customerName" required
+              placeholder="Enter your full name">
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone">Phone Number *</label>
+            <input type="tel" id="customerPhone" required
+              placeholder="Enter your phone number">
+          </div>
+
+          <div class="form-group">
+            <label for="customerEmail">Email Address</label>
+            <input type="email" id="customerEmail"
+              placeholder="Enter your email address">
+          </div>
+
+          <div class="form-group">
+            <label for="serviceType">Select Service *</label>
+            <select id="serviceType" required>
+              <option value="">Choose a service</option>
+              <option value="FAMS Mobility">FAMS Mobility</option>
+<option value="Car Hire">Car Hire</option>
+<option value="Chauffeur Services">Chauffeur Services</option>
+<option value="Airport Transfer">Airport Transfer</option>
+              <option value="FAMS Logistics">FAMS Logistics</option>
+              <option value="FAMS Properties">FAMS Properties</option>
+              <option value="FAMS Auto Sales">FAMS Auto Sales</option>
+              <option value="Interior Design">Interior Design & Home Furnishing</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="requestDate">Preferred Date</label>
+            <input type="date" id="requestDate">
+          </div>
+
+          <div class="form-group">
+            <label for="requestLocation">Location / City</label>
+            <input type="text" id="requestLocation"
+              placeholder="e.g. Lagos, Abuja">
+          </div>
+
+          <div class="form-group full">
+            <label for="requestDetails">Booking Details *</label>
+            <textarea id="requestDetails" required
+              placeholder="Describe the service you need, journey details, property requirements or other relevant information..."></textarea>
+          </div>
+
+        </div>
+
+        
+        <button type="submit" class="submit-btn">
+          SUBMIT BOOKING REQUEST
+        </button>
+
+      </form>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+
+    <div class="footer-content">
+
+      <div>
+        <h3>FAMS GROUP</h3>
+        <p>Excellence in Service. Integrity in Business.</p>
+        <p>Professional services and trusted business solutions.</p>
+      </div>
+
+      <div>
+        <h3>Our Divisions</h3>
+        <a href="mobility.html">FAMS Mobility</a>
+        <a href="logistics.html">FAMS Logistics</a>
+        <a href="properties.html">FAMS Properties</a>
+        <a href="carsales.html">FAMS Auto Sales</a>
+      </div>
+
+      <div>
+        <h3>Contact Us</h3>
+        <p>Phone: +234 813 288 8576</p>
+        <p>Email: famsgroup1985@gmail.com</p>
+        <a href="https://wa.me/2348132888576">Chat with us on WhatsApp</a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 FAMS GROUP. All Rights Reserved.
+    </div>
+
+  </footer>
+
+<!-- FIREBASE SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+  // FAMS GROUP FIREBASE CONNECTION
+  const firebaseConfig = {
+    apiKey: "AIzaSyB2AUt3X06hWho2xsU9VhHU2gK30g9mc7I",
+    authDomain: "famsgroup-a5a56.firebaseapp.com",
+    projectId: "famsgroup-a5a56",
+    storageBucket: "famsgroup-a5a56.firebasestorage.app",
+    messagingSenderId: "996990552432",
+    appId: "1:996990552432:web:973fa3f713cba20bc5e7b5",
+    measurementId: "G-LNHVT550BT"
+  };
+
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
+
+  const db = firebase.firestore();
+
+  // ONLINE BOOKING SUBMISSION
+  document.getElementById("bookingForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const submitButton = this.querySelector(".submit-btn");
+
+    const bookingData = {
+      customerName: document.getElementById("customerName").value.trim(),
+      customerPhone: document.getElementById("customerPhone").value.trim(),
+      customerEmail: document.getElementById("customerEmail").value.trim(),
+      serviceType: document.getElementById("serviceType").value,
+      requestDate: document.getElementById("requestDate").value,
+      requestLocation: document.getElementById("requestLocation").value.trim(),
+      requestDetails: document.getElementById("requestDetails").value.trim(),
+      status: "New Request",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+
+    submitButton.disabled = true;
+    submitButton.textContent = "SUBMITTING...";
+
+    try {
+      const result = await db.collection("serviceRequests").add(bookingData);
+
+      alert(
+        "Your request has been submitted successfully!\n\n" +
+        "Your reference number is: " + result.id +
+        "\n\nFAMS GROUP will contact you."
+      );
+
+      this.reset();
+
+    } catch (error) {
+      console.error("Booking submission error:", error);
+      alert("Unable to submit your request. Please try again.");
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "SUBMIT BOOKING REQUEST";
+    }
+  });
+</script>
+</body>
+</html>
+

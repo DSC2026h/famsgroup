@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAMS Logistics | FAMS GROUP</title>
+<meta name="description" content="Professional dispatch, courier, parcel delivery and business logistics services by FAMS GROUP in Nigeria.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--navy:#101d35;
+--navy2:#172945;
+--gold:#c9a34a;
+--white:#fff;
+--light:#f5f6f8;
+--muted:#687386;
+}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--navy);line-height:1.7;background:#fff}
+a{text-decoration:none}
+img{width:100%;display:block;object-fit:cover}
+.container{width:90%;max-width:1200px;margin:auto}
+.topbar{background:#091426;color:#d9dfeb;padding:9px 5%;font-size:12px;text-align:right}
+header{background:var(--navy);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:10}
+.logo{
+  display:inline-flex;
+  align-items:center;
+  width:110px;
+  height:55px;
+  flex-shrink:0;
+}
+.logo img{
+  width:110px;
+  height:55px;
+  object-fit:contain;
+}
+.logo span{color:var(--gold)}
+nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav a{color:#fff;font-size:13px}
+nav a:hover{color:var(--gold)}
+nav .nav-btn{background:var(--gold);color:var(--navy);padding:10px 15px;border-radius:3px;font-weight:bold}
+.hero{
+min-height:580px;
+display:flex;
+align-items:center;
+color:#fff;
+background:linear-gradient(90deg,rgba(5,15,31,.92),rgba(5,15,31,.25)),url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero-content{max-width:720px;padding:100px 0}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:clamp(42px,6vw,68px);line-height:1.12;margin:20px 0}
+.hero p{max-width:590px;color:#e1e6ee;font-size:17px;margin-bottom:25px}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);padding:14px 25px;border-radius:3px;font-weight:bold;font-size:13px}
+.btn-outline{display:inline-block;border:1px solid #fff;color:#fff;padding:13px 23px;margin-left:10px;font-size:13px}
+.section{padding:85px 0}
+.section-head{text-align:center;max-width:700px;margin:0 auto 45px}
+.section-head h2{font-size:35px;line-height:1.2;margin:12px 0}
+.section-head p{color:var(--muted)}
+.gold-text{color:#ad8731}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.intro-image{height:390px;border-radius:5px}
+.intro-copy h2{font-size:36px;line-height:1.25;margin:14px 0}
+.intro-copy p{color:var(--muted);margin:15px 0}
+.services{background:var(--light)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.card{background:white;box-shadow:0 8px 30px #101d3510;border-radius:5px;overflow:hidden}
+.card img{height:220px;transition:transform .4s}
+.card:hover img{transform:scale(1.04)}
+.card-body{padding:25px}
+.card h3{font-size:20px;margin-bottom:10px}
+.card p{font-size:14px;color:var(--muted);margin-bottom:15px}
+.card a{color:#a17a27;font-weight:bold;font-size:13px}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.feature-grid img{height:400px;border-radius:5px}
+.feature-grid h2{font-size:34px;line-height:1.25;margin:12px 0}
+.feature-grid p{color:var(--muted);margin-bottom:20px}
+.benefits{background:var(--navy);color:white}
+.benefit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+.benefit{border-top:2px solid var(--gold);padding-top:20px}
+.benefit h3{color:var(--gold);font-size:18px;margin-bottom:8px}
+.benefit p{font-size:14px;color:#d3d9e4}
+.tracking{background:linear-gradient(90deg,rgba(8,20,39,.94),rgba(8,20,39,.65)),url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1600&q=85") center/cover;color:white;text-align:center;padding:85px 20px}
+.tracking h2{font-size:36px;margin:12px 0}
+.tracking p{color:#e0e4eb;margin-bottom:20px}
+.booking-section{background:var(--light)}
+.booking{max-width:850px;margin:auto;background:white;padding:40px;border-radius:6px;box-shadow:0 10px 35px #101d3510}
+.booking h2{font-size:30px;margin-bottom:5px}
+.booking>p{color:var(--muted);margin-bottom:25px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:5px}
+.field.full{grid-column:1/-1}
+label{display:block;font-weight:bold;font-size:13px;margin-bottom:7px}
+input,textarea,select{width:100%;padding:14px;border:1px solid #d9dee7;border-radius:3px;font:inherit;background:#fff}
+textarea{min-height:100px;resize:vertical}
+button{width:100%;padding:16px;background:var(--gold);border:0;color:var(--navy);font-weight:bold;cursor:pointer;font-size:14px}
+#formMessage{margin-top:15px;color:#287447}
+.cta{padding:65px 0;text-align:center}
+.cta h2{font-size:32px;margin-bottom:12px}
+.cta p{color:var(--muted);margin-bottom:20px}
+footer{background:#091426;color:#cbd2df;padding:55px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+.footer-logo{
+  display:inline-flex;
+  width:60px;
+  height:30px;
+  margin-bottom:10px;
+}
+
+.footer-logo img{
+  width:60px;
+  height:30px;
+  max-width:60px;
+  object-fit:contain;
+}
+footer h3{color:var(--gold);margin-bottom:15px}
+footer p,footer a{font-size:13px;color:#cbd2df}
+footer a{display:block;margin:8px 0}
+.copyright{border-top:1px solid #28344a;margin-top:35px;padding-top:18px;text-align:center;font-size:12px}
+@media(max-width:850px){
+header{flex-direction:column}
+nav{justify-content:center;gap:13px}
+.intro-grid,.feature-grid{grid-template-columns:1fr;gap:30px}
+.cards{grid-template-columns:repeat(2,1fr)}
+.benefit-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+.topbar{text-align:center}
+.hero{min-height:500px}
+.hero-content{padding:75px 0}
+.hero h1{font-size:42px}
+.btn-outline{margin:12px 0 0}
+.section{padding:60px 0}
+.section-head h2,.feature-grid h2{font-size:29px}
+.cards{grid-template-columns:1fr}
+.benefit-grid{grid-template-columns:1fr 1fr}
+.booking{padding:23px}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">Professional Mobility, Logistics & Property Solutions</div>
+
+<header>
+<a href="index.html" class="logo" aria-label="FAMS GROUP home">
+  <img src="assets/fams–logo.png" alt="FAMS GROUP Logo" class="site-logo">
+</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="mobility.html">Mobility</a>
+<a href="logistics.html">Logistics</a>
+<a href="properties.html">Properties</a>
+<a href="projects.html">Projects</a>
+<a href="tracking.html">Tracking</a>
+<a href="contact.html">Contact</a>
+<a href="#request" class="nav-btn">Request Delivery</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="container">
+<div class="hero-content">
+<span class="eyebrow">FAMS LOGISTICS</span>
+<h1>Moving Your Goods.<br>Delivering Your Trust.</h1>
+<p>Reliable dispatch, parcel delivery and business logistics solutions designed to connect people, businesses and opportunities.</p>
+<a href="#request" class="btn">REQUEST A DELIVERY</a>
+<a href="tracking.html" class="btn-outline">TRACK YOUR ORDER</a>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container intro-grid">
+<img class="intro-image" src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1000&q=85" alt="Professional parcel distribution and logistics">
+<div class="intro-copy">
+<span class="eyebrow">WHO WE ARE</span>
+<h2>Logistics That Keep Your World <span class="gold-text">Moving.</span></h2>
+<p>FAMS Logistics is the logistics and delivery division of FAMS GROUP, focused on dependable collection, transportation and delivery solutions.</p>
+<p>From personal parcels to business deliveries, our goal is to make moving goods simpler, more convenient and more dependable.</p>
+<a href="#services" class="btn">EXPLORE OUR SERVICES</a>
+</div>
+</div>
+</section>
+
+<section class="section services" id="services">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">OUR SERVICES</span>
+<h2>Comprehensive Logistics Solutions</h2>
+<p>Delivery and transportation services designed around individual and business needs.</p>
+</div>
+<div class="cards">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=85" alt="Courier motorcycle delivery">
+<div class="card-body">
+<h3>Express Dispatch</h3>
+<p>Convenient dispatch solutions for documents, parcels and everyday deliveries.</p>
+<a href="#request">REQUEST SERVICE →</a>
+</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=900&q=85" alt="Parcel delivery packages">
+<div class="card-body">
+<h3>Parcel & Package Delivery</h3>
+<p>Reliable pickup and delivery services for personal and commercial packages.</p>
+<a href="#request">REQUEST SERVICE →</a>
+</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=900&q=85" alt="Commercial logistics operations">
+<div class="card-body">
+<h3>Business Logistics</h3>
+<p>Delivery support for retailers, offices, companies and growing enterprises.</p>
+<a href="#request">REQUEST SERVICE →</a>
+</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=900&q=85" alt="Warehouse distribution">
+<div class="card-body">
+<h3>Warehouse & Distribution</h3>
+<p>Logistics coordination and distribution support for business operations.</p>
+<a href="#request">MAKE AN ENQUIRY →</a>
+</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=900&q=85" alt="Commercial transportation truck">
+<div class="card-body">
+<h3>Transportation</h3>
+<p>Transportation coordination for goods and commercial logistics requirements.</p>
+<a href="#request">MAKE AN ENQUIRY →</a>
+</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=900&q=85" alt="Cargo shipping and freight">
+<div class="card-body">
+<h3>Freight & Cargo Enquiries</h3>
+<p>Enquire about cargo movement and wider logistics requirements.</p>
+<a href="#request">MAKE AN ENQUIRY →</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container feature-grid">
+<img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1100&q=85" alt="Modern logistics warehouse">
+<div>
+<span class="eyebrow">BUSINESS DELIVERY SOLUTIONS</span>
+<h2>Supporting Businesses at Every Stage.</h2>
+<p>We aim to help businesses simplify delivery coordination, serve customers and manage their logistics requirements.</p>
+<p>Contact our team to discuss recurring deliveries, business accounts and tailored logistics arrangements.</p>
+<a href="contact.html" class="btn">TALK TO OUR TEAM</a>
+</div>
+</div>
+</section>
+
+<section class="benefits section">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">THE FAMS STANDARD</span>
+<h2>Why Choose FAMS Logistics?</h2>
+<p style="color:#d3d9e4">Our service approach is built around the needs of customers and businesses.</p>
+</div>
+<div class="benefit-grid">
+<div class="benefit"><h3>Customer Focus</h3><p>We put customer communication and service experience first.</p></div>
+<div class="benefit"><h3>Convenience</h3><p>Simple ways to request and coordinate delivery services.</p></div>
+<div class="benefit"><h3>Dependability</h3><p>A commitment to responsible handling and delivery coordination.</p></div>
+<div class="benefit"><h3>Business Support</h3><p>Flexible enquiries for individuals and organisations.</p></div>
+</div>
+</div>
+</section>
+
+<section class="tracking">
+<span class="eyebrow">DELIVERY VISIBILITY</span>
+<h2>Track Your Order</h2>
+<p>Have a FAMS booking reference? Visit our tracking page to check your order.</p>
+<a href="tracking.html" class="btn">TRACK YOUR DELIVERY</a>
+</section>
+
+<section class="section booking-section" id="request">
+<div class="container">
+<div class="booking">
+<span class="eyebrow">GET STARTED</span>
+<h2>Request a Delivery</h2>
+<p>Share your delivery requirements and our team will be able to assist you.</p>
+<form id="deliveryForm">
+<div class="form-grid">
+<div class="field">
+<label for="customerName">Full Name</label>
+<input id="customerName" type="text" placeholder="Enter your name" required>
+</div>
+<div class="field">
+<label for="customerPhone">Phone Number</label>
+<input id="customerPhone" type="tel" placeholder="Enter phone number" required>
+</div>
+<div class="field full">
+<label for="pickup">Pickup Address</label>
+<textarea id="pickup" placeholder="Enter pickup address" required></textarea>
+</div>
+<div class="field full">
+<label for="destination">Delivery Destination</label>
+<textarea id="destination" placeholder="Enter destination" required></textarea>
+</div>
+<div class="field">
+<label for="package">Package Description</label>
+<input id="package" type="text" placeholder="Describe your package" required>
+</div>
+<div class="field">
+<label for="pickupDate">Preferred Pickup Date</label>
+<input id="pickupDate" type="date" required>
+</div>
+<div class="field full">
+<label for="instructions">Additional Instructions</label>
+<textarea id="instructions" placeholder="Any special instructions?"></textarea>
+</div>
+<div class="field full">
+<button type="submit">SUBMIT DELIVERY ENQUIRY</button>
+</div>
+</div>
+</form>
+<p id="formMessage" role="status"></p>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="container">
+<h2>Let's Move Your Business Forward.</h2>
+<p>Contact FAMS GROUP for logistics and delivery enquiries.</p>
+<a href="contact.html" class="btn">CONTACT FAMS GROUP</a>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<a href="index.html" class="footer-logo">
+  <img src="assets/fams–logo.png" alt="FAMS GROUP Logo">
+</a>
+<p>Excellence in Service. Integrity in Business.</p>
+</div>
+<div>
+<h3>Quick Links</h3>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="mobility.html">Car Hire</a>
+<a href="properties.html">Properties</a>
+</div>
+<div>
+<h3>Logistics</h3>
+<a href="#services">Our Services</a>
+<a href="#request">Request Delivery</a>
+<a href="tracking.html">Track Your Order</a>
+<a href="contact.html">Contact Us</a>
+</div>
+</div>
+<div class="copyright">
+&copy; <span id="year"></span> FAMS GROUP. All Rights Reserved.
+</div>
+</div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+document.getElementById("deliveryForm").addEventListener("submit", function(e) {
+e.preventDefault();
+document.getElementById("formMessage").textContent =
+"Thank you for your enquiry. Online delivery submission will be activated when the booking system is connected.";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hire cars and vehicles from FAMS Mobility in Lagos, Nigeria. Executive car hire, business rentals and chauffeur services.">
+  <title>Car Hire & Vehicle Rentals | FAMS Mobility</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .mobility-hero {
+      background: linear-gradient(110deg, #101d35, #263c5d);
+      color: white;
+      padding: 85px 0;
+    }
+    .mobility-hero h1 {
+      font-size: clamp(38px, 5vw, 55px);
+      line-height: 1.15;
+      max-width: 700px;
+      margin-bottom: 20px;
+    }
+    .mobility-hero p {
+      max-width: 620px;
+      color: #d4dbe6;
+      margin-bottom: 28px;
+    }
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .vehicle-card {
+      background: white;
+      border: 1px solid #e7e9ed;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: .3s;
+    }
+    .vehicle-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(16,29,53,.1);
+    }
+    .vehicle-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+    .vehicle-info {
+      padding: 23px;
+    }
+    .vehicle-info h3 {
+      color: var(--navy);
+      font-size: 20px;
+      margin: 8px 0;
+    }
+    .vehicle-info p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .vehicle-type {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    .vehicle-features {
+      margin: 17px 0;
+      padding: 0;
+      list-style: none;
+    }
+    .vehicle-features li {
+      color: var(--muted);
+      font-size: 12px;
+      padding: 5px 0;
+    }
+    .vehicle-features li::before {
+      content: "✓ ";
+      color: var(--gold);
+      font-weight: bold;
+    }
+    .vehicle-enquiry {
+      display: inline-block;
+      background: var(--navy);
+      color: white;
+      padding: 11px 17px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .vehicle-enquiry:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    .booking-form {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 5px 25px rgba(0,0,0,.06);
+      max-width: 850px;
+      margin: auto;
+    }
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .booking-form label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .booking-form input,
+    .booking-form select,
+    .booking-form textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #dce0e7;
+      border-radius: 4px;
+      font: inherit;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .booking-form textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    .booking-form button {
+      border: none;
+      cursor: pointer;
+    }
+    .booking-message {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .service-box {
+      background: white;
+      padding: 28px;
+      border: 1px solid #e7e9ed;
+      border-radius: 7px;
+    }
+    .service-box h3 {
+      color: var(--navy);
+      margin: 12px 0;
+    }
+    .service-box p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media(max-width:700px) {
+      .vehicle-grid, .service-grid, .booking-grid {
+        grid-template-columns: 1fr;
+      }
+      .booking-form {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrapper">
+    <a href="index.html" class="brand" aria-label="FAMS GROUP home">
+  <img src="assets/fams–logo.png" alt="FAMS GROUP Logo" class="site-logo">
+</a>
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation menu" aria-expanded="false">☰</button>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="mobility.html" class="active">Car Hire</a>
+      <a href="logistics.html">Logistics</a>
+      <a href="properties.html">Properties</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html" class="nav-contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="mobility-hero">
+    <div class="container">
+      <span class="eyebrow">FAMS MOBILITY</span>
+      <h1>Find the Right Vehicle for Your Journey.</h1>
+      <p>
+        We provide cars and vehicles for hire, offering convenient
+        transportation solutions for individuals, families,
+        corporate organisations and visitors.
+      </p>
+      <a href="#booking" class="btn btn-gold">Request a Vehicle</a>
+    </div>
+  </section>
+
+  <!-- INTRODUCTION -->
+  <section class="intro section-padding">
+    <div class="container intro-grid">
+      <div>
+        <span class="eyebrow dark-eyebrow">OUR CAR HIRE SERVICES</span>
+        <h2>Reliable Vehicle Hire Made Convenient.</h2>
+      </div>
+      <div class="intro-copy">
+        <p>
+          FAMS Mobility provides vehicles for short-term and
+          long-term hire. Whether you need a car for personal
+          movement, business activities, executive transportation
+          or an important occasion, we welcome your enquiry.
+        </p>
+        <p>
+          Our initial operations are based in Lagos, Nigeria,
+          with plans to expand our vehicle hire services
+          to other Nigerian states.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VEHICLE CATEGORIES -->
+  <section class="business-section section-padding">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow dark-eyebrow">OUR VEHICLES</span>
+        <h2>Explore Our Vehicle Categories</h2>
+        <p>Contact us to confirm vehicle availability and rental rates.</p>
+      </div>
+
+      <div class="vehicle-grid">
+
+        <article class="vehicle-card">
+          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80" alt="Premium car available for hire">
+          <div class="vehicle-info">
+            <span class="vehicle-type">PERSONAL TRANSPORT</span>
+            <h3>Standard Cars</h3>
+            <p>Convenient vehicles for personal movement and everyday journeys.</p>
+            <ul class="vehicle-features">
+              <li>Personal and family use</li>
+              <li>Short and long-term hire</li>
+              <li>Subject to availability</li>
+            </ul>
+            <a href="#booking" class="vehicle-enquiry" data-vehicle="Standard Car">Enquire Now →</a>
+          </div>
+        </article>
+
+        <article class="vehicle-card">
+          <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80" alt="SUV vehicle for hire">
+          <div class="vehicle-info">
+            <span class="vehicle-type">PREMIUM TRANSPORT</span>
+            <h3>SUVs & Luxury Vehicles</h3>
+            <p>Spacious and premium vehicles for comfort and executive journeys.</p>
+            <ul class="vehicle-features">
+              <li>Executive transportation</li>
+              <li>Family and group travel</li>
+              <li>Subject to availability</li>
+            </ul>
+            <a href="#booking" class="vehicle-enquiry" data-vehicle="SUV / Luxury Vehicle">Enquire Now →</a>
+          </div>
+        </article>
+
+        <article class="vehicle-card">
+          <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=900&q=80" alt="Executive vehicle for hire">
+          <div class="vehicle-info">
+            <span class="vehicle-type">CORPORATE TRANSPORT</span>
+            <h3>Executive Cars</h3>
+            <p>Transportation options for corporate clients and special occasions.</p>
+            <ul class="vehicle-features">
+              <li>Business appointments</li>
+              <li>Corporate engagements</li>
+              <li>Professional service enquiries</li>
+            </ul>
+            <a href="#booking" class="vehicle-enquiry" data-vehicle="Executive Car">Enquire Now →</a>
+          </div>
+        </article>
+
+        <article class="vehicle-card">
+          <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80" alt="Chauffeur driven car">
+          <div class="vehicle-info">
+            <span class="vehicle-type">CHAUFFEUR SERVICE</span>
+            <h3>Cars with Drivers</h3>
+            <p>Hire a vehicle with a driver for convenient transportation.</p>
+            <ul class="vehicle-features">
+              <li>Professional driver arrangements</li>
+              <li>Personal and business journeys</li>
+              <li>Advance booking enquiries</li>
+            </ul>
+            <a href="#booking" class="vehicle-enquiry" data-vehicle="Car with Driver">Enquire Now →</a>
+          </div>
+        </article>
+
+        <article class="vehicle-card">
+          <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=80" alt="Airport transfer vehicle">
+          <div class="vehicle-info">
+            <span class="vehicle-type">AIRPORT TRANSFERS</span>
+            <h3>Airport Pickup & Drop-off</h3>
+            <p>Arrange transportation to and from your destination airport.</p>
+            <ul class="vehicle-features">
+              <li>Airport pickup enquiries</li>
+              <li>Airport drop-off enquiries</li>
+              <li>Advance scheduling</li>
+            </ul>
+            <a href="#booking" class="vehicle-enquiry" data-vehicle="Airport Transfer">Enquire Now →</a>
+          </div>
+        </article>
+
+        <article class="vehicle-card">
+          <img src="https://images.unsplash.com/photo-1566933293069-b55c7f326dd4?auto=format&fit=crop&w=900&q=80" alt="Passenger van for hire">
+          <div class="vehicle-info">
+            <span class="vehicle-type">GROUP TRANSPORT</span>
+            <h3>Vans & Group Vehicles</h3>
+            <p>Vehicle hire options for groups, events and business movements.</p>
+            <ul class="vehicle-features">
+              <li>Group transportation</li>
+              <li>Business movements</li>
+              <li>Event transportation enquiries</li>
+            </ul>
+            <a href="#booking" class="vehicle-enquiry" data-vehicle="Van / Group Vehicle">Enquire Now →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RENTAL OPTIONS -->
+  <section class="intro section-padding">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow dark-eyebrow">FLEXIBLE RENTALS</span>
+        <h2>Choose Your Rental Duration</h2>
+        <p>Rental terms and prices are confirmed by our team.</p>
+      </div>
+
+      <div class="service-grid">
+        <div class="service-box">
+          <div class="card-icon">📅</div>
+          <h3>Daily Hire</h3>
+          <p>Vehicle hire for short trips, appointments and daily activities.</p>
+        </div>
+        <div class="service-box">
+          <div class="card-icon">🗓️</div>
+          <h3>Weekly Hire</h3>
+          <p>Convenient vehicle arrangements for extended short-term needs.</p>
+        </div>
+        <div class="service-box">
+          <div class="card-icon">🏢</div>
+          <h3>Monthly & Corporate Hire</h3>
+          <p>Longer-term rental enquiries for individuals and organisations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- VEHICLE TRACKING -->
+<section class="section-padding">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow dark-eyebrow">FAMS MOBILITY TRACKING</span>
+      <h2>Track Your Booking or Vehicle</h2>
+      <p>Stay informed about your vehicle hire and trip status.</p>
+    </div>
+
+    <div class="booking-form">
+      <form id="trackingForm">
+        <label for="trackingReference">Booking Reference Number</label>
+        <input
+          type="text"
+          id="trackingReference"
+          placeholder="Enter your booking reference"
+          required
+        >
+
+        <button type="submit" class="btn btn-gold">
+          Track Booking
+        </button>
+
+        <p class="booking-message">
+          Enter the reference number provided by FAMS GROUP.
+          Live vehicle location will be available for eligible trips
+          once GPS tracking is activated.
+        </p>
+      </form>
+
+      <div id="trackingResult" style="margin-top:20px;"></div>
+    </div>
+  </div>
+</section>
+
+  <!-- BOOKING FORM -->
+  <section class="business-section section-padding" id="booking">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow dark-eyebrow">BOOK A VEHICLE</span>
+        <h2>Request a Car Hire Service</h2>
+        <p>Complete this form and send your request to our team.</p>
+      </div>
+
+      <form class="booking-form" id="carBookingForm">
+
+        <div class="booking-grid">
+          <div>
+            <label for="customerName">Full Name *</label>
+            <input type="text" id="customerName" required placeholder="Enter your full name">
+          </div>
+
+          <div>
+            <label for="customerPhone">Phone / WhatsApp *</label>
+            <input type="tel" id="customerPhone" required placeholder="Enter phone number">
+          </div>
+
+          <div>
+            <label for="vehicleType">Vehicle Required *</label>
+            <select id="vehicleType" required>
+              <option value="">Select a vehicle</option>
+              <option>Standard Car</option>
+              <option>SUV / Luxury Vehicle</option>
+              <option>Executive Car</option>
+              <option>Car with Driver</option>
+              <option>Airport Transfer</option>
+              <option>Van / Group Vehicle</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="rentalDuration">Rental Duration *</label>
+            <select id="rentalDuration" required>
+              <option value="">Select duration</option>
+              <option>Daily</option>
+              <option>Weekly</option>
+              <option>Monthly</option>
+              <option>Other / To be discussed</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="pickupLocation">Pickup Location *</label>
+            <input type="text" id="pickupLocation" required placeholder="Where should we pick you up?">
+          </div>
+
+          <div>
+            <label for="destination">Destination</label>
+            <input type="text" id="destination" placeholder="Where are you travelling to?">
+          </div>
+
+          <div>
+            <label for="hireDate">Hire Start Date *</label>
+            <input type="date" id="hireDate" required>
+          </div>
+
+          <div>
+            <label for="returnDate">Expected Return Date</label>
+            <input type="date" id="returnDate">
+          </div>
+        </div>
+
+        <label for="bookingMessage">Additional Information</label>
+        <textarea id="bookingMessage" placeholder="Tell us more about your vehicle hire requirements..."></textarea>
+
+        <button type="submit" class="btn btn-gold">Submit Booking Enquiry</button>
+
+        <p class="booking-message">
+          Submitting this form opens WhatsApp with your enquiry.
+          Your booking is not confirmed until our team contacts you.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container cta-content">
+      <div>
+        <span class="eyebrow dark-eyebrow">FAMS MOBILITY</span>
+        <h2>Your Journey Starts With Us.</h2>
+        <p>Contact our team for vehicle availability and rental information.</p>
+      </div>
+      <a href="#booking" class="btn btn-gold">Request a Vehicle</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="brand footer-logo">
+        <a href="index.html" class="brand footer-logo">
+  <img src="assets/fams–logo.png" alt="FAMS GROUP Logo" class="footer-site-logo">
+</a>
+      <p>Excellence in Service. Integrity in Business.</p>
+    </div>
+
+    <div>
+      <h3>Our Services</h3>
+      <a href="mobility.html">Car Hire</a>
+      <a href="logistics.html">Dispatch & Logistics</a>
+      <a href="properties.html">Properties</a>
+    </div>
+
+    <div>
+      <h3>Company</h3>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+
+    <div>
+      <h3>Location</h3>
+      <p>Lagos, Nigeria</p>
+      <p>International enquiries welcome.</p>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© <span id="currentYear"></span> FAMS GROUP. All rights reserved.</p>
+    <p>Mobility • Logistics • Properties</p>
+  </div>
+</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="script.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyB2AUt3X06hWho2xsU9VhHU2gK30g9mc7I",
+  authDomain: "famsgroup-a5a56.firebaseapp.com",
+  projectId: "famsgroup-a5a56",
+  storageBucket: "famsgroup-a5a56.firebasestorage.app",
+  messagingSenderId: "996990552432",
+  appId: "1:996990552432:web:973fa3f713cba20bc5e7b5",
+  measurementId: "G-LNHVT550BT"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+
+const mobilityDb = firebase.firestore();
+</script>
+<script>
+  // Select a vehicle automatically when an enquiry button is clicked.
+  document.querySelectorAll("[data-vehicle]").forEach(function(button) {
+    button.addEventListener("click", function() {
+      document.getElementById("vehicleType").value =
+        button.getAttribute("data-vehicle");
+    });
+  });
+
+  // Prevent past dates from being selected.
+  const hireDate = document.getElementById("hireDate");
+  const returnDate = document.getElementById("returnDate");
+
+  const today = new Date();
+  const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+  ).toISOString().split("T")[0];
+
+  hireDate.min = localToday;
+  returnDate.min = localToday;
+
+  hireDate.addEventListener("change", function() {
+    returnDate.min = hireDate.value;
+    if (returnDate.value && returnDate.value < hireDate.value) {
+      returnDate.value = "";
+    }
+  });
+
+  // Booking enquiry via WhatsApp.
+  document.getElementById("carBookingForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const whatsappNumber = ""; 
+    // Add the company's WhatsApp number in international digits-only format.
+
+    if (!whatsappNumber) {
+      alert("The FAMS GROUP WhatsApp number has not been configured yet. Please contact the website administrator.");
+      return;
+    }
+
+    const details = [
+      "FAMS MOBILITY - CAR HIRE ENQUIRY",
+      "",
+      "Name: " + document.getElementById("customerName").value,
+      "Phone: " + document.getElementById("customerPhone").value,
+      "Vehicle: " + document.getElementById("vehicleType").value,
+      "Duration: " + document.getElementById("rentalDuration").value,
+      "Pickup: " + document.getElementById("pickupLocation").value,
+      "Destination: " + document.getElementById("destination").value,
+      "Start date: " + document.getElementById("hireDate").value,
+      "Return date: " + document.getElementById("returnDate").value,
+      "Additional information: " + document.getElementById("bookingMessage").value
+    ].join("\n");
+
+    window.open(
+      "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(details),
+      "_blank"
+    );
+  });
+  // FAMS MOBILITY BOOKING TRACKING
+document.getElementById("trackingForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const reference = document.getElementById("trackingReference").value.trim().toUpperCase();
+  const result = document.getElementById("trackingResult");
+
+  result.textContent = "Searching for your booking...";
+
+  try {
+    const doc = await mobilityDb.collection("mobilityBookings").doc(reference).get();
+
+    if (!doc.exists) {
+      result.textContent = "Booking not found. Please check your reference number.";
+      return;
+    }
+
+    const data = doc.data();
+
+    result.innerHTML = `
+      <h3>FAMS GROUP Vehicle Booking</h3>
+      <p><strong>Booking Reference:</strong> ${reference}</p>
+      <p><strong>Vehicle:</strong> ${data.vehicle || "Not assigned"}</p>
+      <p><strong>Pickup Location:</strong> ${data.pickupLocation || "Pending"}</p>
+      <p><strong>Destination:</strong> ${data.destination || "Pending"}</p>
+      <p><strong>Pickup Date:</strong> ${data.pickupDate || "Pending"}</p>
+      <p><strong>Booking Status:</strong> ${data.status || "Pending"}</p>
+      <p><strong>Driver:</strong> ${data.driverName || "Not yet assigned"}</p>
+    `;
+
+  } catch (error) {
+    console.error(error);
+    result.textContent = "Unable to retrieve booking. Please try again.";
+  }
+});
+</script>
+
+</body>
+</html>
